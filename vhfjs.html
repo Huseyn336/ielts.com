@@ -1,0 +1,357 @@
+<style>
+    /* Vurğulama stilləri */
+    .highlight {
+        background-color: rgba(255, 255, 0, 0.3);
+        padding: 2px 1px;
+        border-radius: 3px;
+        cursor: pointer;
+    }
+    
+    .highlight.yellow { background-color: rgba(255, 255, 0, 0.3); }
+    .highlight.green { background-color: rgba(0, 255, 0, 0.3); }
+    .highlight.blue { background-color: rgba(0, 0, 255, 0.3); }
+    .highlight.pink { background-color: rgba(255, 0, 255, 0.3); }
+    
+    /* Qeyd ikoncuğu */
+    .note-indicator {
+        position: relative;
+        display: inline-block;
+    }
+    
+    .note-indicator::after {
+        content: "📝";
+        font-size: 12px;
+        margin-left: 2px;
+        vertical-align: super;
+    }
+    
+    /* Kontekst menyu */
+    .context-menu {
+        position: absolute;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        z-index: 1000;
+        min-width: 150px;
+        display: none;
+    }
+    
+    .light-theme .context-menu {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+    }
+    
+    .context-menu-item {
+        padding: 10px 15px;
+        cursor: pointer;
+        color: var(--dark);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .light-theme .context-menu-item {
+        color: var(--text);
+    }
+    
+    .context-menu-item:hover {
+        background-color: rgba(37, 99, 235, 0.1);
+    }
+    
+    .color-options {
+        display: none;
+        position: absolute;
+        left: 100%;
+        top: 0;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        padding: 5px;
+        z-index: 1001;
+    }
+    
+    .light-theme .color-options {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+    }
+    
+    .color-option {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        margin: 5px;
+        cursor: pointer;
+        display: inline-block;
+    }
+    
+    .color-option.yellow { background-color: rgba(255, 255, 0, 0.5); }
+    .color-option.green { background-color: rgba(0, 255, 0, 0.5); }
+    .color-option.blue { background-color: rgba(0, 0, 255, 0.5); }
+    .color-option.pink { background-color: rgba(255, 0, 255, 0.5); }
+    
+    /* Qeyd modalı */
+    .note-modal {
+        display: none;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: var(--card-bg);
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+        z-index: 1002;
+        width: 350px;
+        max-width: 90%;
+    }
+    
+    .light-theme .note-modal {
+        background: white;
+        border: 1px solid var(--border);
+    }
+    
+    .note-modal textarea {
+        width: 100%;
+        height: 120px;
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 8px;
+        background: rgba(30, 41, 59, 0.5);
+        color: var(--text);
+        border: 1px solid var(--border);
+        resize: vertical;
+    }
+    
+    .light-theme .note-modal textarea {
+        background: rgba(241, 245, 249, 0.7);
+        color: #1e293b;
+    }
+    
+    .note-modal-buttons {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+    }
+    
+    /* Qeyd tooltip */
+    .note-tooltip {
+        position: absolute;
+        background: white;
+        border: 1px solid #ccc;
+        padding: 10px;
+        border-radius: 6px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        z-index: 1003;
+        max-width: 250px;
+        display: none;
+        color: #333;
+        font-size: 14px;
+    }
+</style>
+
+<!-- Kontekst menyu -->
+<div class="context-menu" id="context-menu">
+    <div class="context-menu-item" id="highlight-option">
+        <i class="fas fa-highlighter"></i> Vurğula
+        <div class="color-options" id="color-options">
+            <div class="color-option yellow" data-color="yellow"></div>
+            <div class="color-option green" data-color="green"></div>
+            <div class="color-option blue" data-color="blue"></div>
+            <div class="color-option pink" data-color="pink"></div>
+        </div>
+    </div>
+    <div class="context-menu-item" id="add-note-option">
+        <i class="fas fa-sticky-note"></i> Qeyd əlavə et
+    </div>
+</div>
+
+<!-- Qeyd modalı -->
+<div class="note-modal" id="note-modal">
+    <h3>Qeyd əlavə et</h3>
+    <textarea id="note-text" placeholder="Qeydinizi buraya yazın..."></textarea>
+    <div class="note-modal-buttons">
+        <button class="btn btn-secondary" id="note-cancel">Ləğv et</button>
+        <button class="btn" id="note-save">Yadda saxla</button>
+    </div>
+</div>
+
+<!-- Qeyd tooltip -->
+<div class="note-tooltip" id="note-tooltip"></div>
+
+<script>
+    // Vurğulama və qeyd funksionallığı
+    document.addEventListener('DOMContentLoaded', function() {
+        const passageContent = document.querySelector('.passage-content');
+        const contextMenu = document.getElementById('context-menu');
+        const colorOptions = document.getElementById('color-options');
+        const noteModal = document.getElementById('note-modal');
+        const noteText = document.getElementById('note-text');
+        const noteCancel = document.getElementById('note-cancel');
+        const noteSave = document.getElementById('note-save');
+        const noteTooltip = document.getElementById('note-tooltip');
+        const highlightOption = document.getElementById('highlight-option');
+        const addNoteOption = document.getElementById('add-note-option');
+        
+        let currentSelection = null;
+        let currentHighlight = null;
+        let selectedColor = 'yellow';
+        
+        // Mətn seçimi zamanı
+        passageContent.addEventListener('mouseup', function(e) {
+            const selection = window.getSelection();
+            const selectedText = selection.toString().trim();
+            
+            if (selectedText.length > 0) {
+                currentSelection = {
+                    text: selectedText,
+                    range: selection.getRangeAt(0)
+                };
+            } else {
+                currentSelection = null;
+            }
+        });
+        
+        // Sağ klik hadisəsi
+        passageContent.addEventListener('contextmenu', function(e) {
+            if (currentSelection) {
+                e.preventDefault();
+                contextMenu.style.display = 'block';
+                contextMenu.style.left = e.pageX + 'px';
+                contextMenu.style.top = e.pageY + 'px';
+            }
+        });
+        
+        // Vurğulama seçimi
+        highlightOption.addEventListener('click', function() {
+            colorOptions.style.display = colorOptions.style.display === 'block' ? 'none' : 'block';
+        });
+        
+        // Rəng seçimi
+        document.querySelectorAll('.color-option').forEach(option => {
+            option.addEventListener('click', function(e) {
+                e.stopPropagation();
+                selectedColor = this.getAttribute('data-color');
+                highlightSelection(selectedColor);
+                contextMenu.style.display = 'none';
+                colorOptions.style.display = 'none';
+            });
+        });
+        
+        // Qeyd əlavə etmə
+        addNoteOption.addEventListener('click', function() {
+            contextMenu.style.display = 'none';
+            noteModal.style.display = 'block';
+        });
+        
+        // Qeydi ləğv et
+        noteCancel.addEventListener('click', function() {
+            noteModal.style.display = 'none';
+            noteText.value = '';
+        });
+        
+        // Qeydi yadda saxla
+        noteSave.addEventListener('click', function() {
+            const noteContent = noteText.value.trim();
+            if (noteContent) {
+                addNoteToSelection(noteContent);
+                noteModal.style.display = 'none';
+                noteText.value = '';
+            }
+        });
+        
+        // Vurğulama funksiyası
+        function highlightSelection(color) {
+            if (currentSelection) {
+                const span = document.createElement('span');
+                span.className = `highlight ${color}`;
+                span.textContent = currentSelection.text;
+                
+                currentSelection.range.deleteContents();
+                currentSelection.range.insertNode(span);
+                
+                // Vurğulanmış hissəni yadda saxla
+                saveHighlight(span, color);
+            }
+        }
+        
+        // Qeyd əlavə etmə funksiyası
+        function addNoteToSelection(noteContent) {
+            if (currentSelection) {
+                const span = document.createElement('span');
+                span.className = `highlight ${selectedColor} note-indicator`;
+                span.textContent = currentSelection.text;
+                span.setAttribute('data-note', noteContent);
+                
+                currentSelection.range.deleteContents();
+                currentSelection.range.insertNode(span);
+                
+                // Qeydi yadda saxla
+                saveHighlight(span, selectedColor, noteContent);
+                
+                // Tooltip əlavə et
+                span.addEventListener('mouseenter', function(e) {
+                    const note = this.getAttribute('data-note');
+                    if (note) {
+                        noteTooltip.textContent = note;
+                        noteTooltip.style.display = 'block';
+                        noteTooltip.style.left = e.pageX + 'px';
+                        noteTooltip.style.top = (e.pageY - 40) + 'px';
+                    }
+                });
+                
+                span.addEventListener('mouseleave', function() {
+                    noteTooltip.style.display = 'none';
+                });
+            }
+        }
+        
+        // Vurğu və qeydləri yadda saxla
+        function saveHighlight(element, color, note = null) {
+            // Burada vurğu və qeydləri localStorage və ya serverə saxlaya bilərsiniz
+            const highlightId = 'highlight-' + Date.now();
+            element.id = highlightId;
+            
+            const highlightData = {
+                id: highlightId,
+                color: color,
+                text: element.textContent,
+                note: note,
+                position: getElementPosition(element)
+            };
+            
+            // Mövcud vurğuları al
+            let highlights = JSON.parse(localStorage.getItem('readingHighlights')) || [];
+            highlights.push(highlightData);
+            localStorage.setItem('readingHighlights', JSON.stringify(highlights));
+        }
+        
+        // Elementin mövqeyini təyin et
+        function getElementPosition(element) {
+            // Bu funksiya elementin mətndəki mövqeyini təyin etmək üçün istifadə oluna bilər
+            // Sadəlik üçün burada tam həyata keçirilməyib
+            return element.textContent;
+        }
+        
+        // Səhifə yüklənəndə saxlanılmış vurğuları bərpa et
+        function restoreHighlights() {
+            const highlights = JSON.parse(localStorage.getItem('readingHighlights')) || [];
+            
+            highlights.forEach(highlight => {
+                // Burada saxlanılmış vurğuları bərpa etmək üçün kod yazılmalıdır
+                // Mətn içərisində uyğun yerləri tapıb vurğuları yenidən tətbiq etmək lazımdır
+                console.log('Bərpa ediləcək vurğu:', highlight);
+            });
+        }
+        
+        // Səhifə yüklənəndə vurğuları bərpa et
+        restoreHighlights();
+        
+        // Səhifədəki başqa yerlərə kliklənəndə menyunu gizlət
+        document.addEventListener('click', function(e) {
+            if (!contextMenu.contains(e.target)) {
+                contextMenu.style.display = 'none';
+                colorOptions.style.display = 'none';
+            }
+        });
+    });
+</script>

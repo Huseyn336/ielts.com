@@ -1,0 +1,26 @@
+src/
+├── components/
+│   ├── auth/
+│   │   ├── Registration.js (with ID upload & face scan)
+│   │   └── Login.js (2FA + face recognition)
+│   ├── dashboard/
+│   │   ├── ExamSchedule.js
+│   │   └── PracticeTest.js
+│   ├── exams/
+│   │   ├── ListeningPlayer.js (no rewind)
+│   │   ├── ReadingSection.js (auto-switch passages)
+│   │   ├── WritingEditor.js (custom text editor)
+│   │   └── SpeakingRecorder.js (real-time upload)
+│   ├── proctoring/
+│   │   ├── WebcamFeed.js (WebRTC)
+│   │   └── WarningOverlay.js (tab-switch alerts)
+│   └── admin/
+│       ├── QuestionBank.js (CRUD + tagging)
+│       └── LiveMonitor.js (video grid view)
+├── pages/
+│   ├── exam/[attemptId].js (exam container)
+│   ├── results/[certificateId].js (QR verification)
+│   └── admin/analytics.js (charts)
+└── utils/
+    ├── timer.js (auto-submit at 00:00)
+    └── lockdown.js (disable right-click/screenshots)

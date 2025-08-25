@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS Reading İmtahanı</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-light: #3b82f6;
+            --secondary: #10b981;
+            --dark: #0f172a;
+            --darker: #020617;
+            --light: #f8fafc;
+            --card-bg: #1e293b;
+            --border: #334155;
+            --text: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --correct: #22c55e;
+            --incorrect: #ef4444;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--darker), var(--dark));
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body.light-theme {
+            --dark: #f1f5f9;
+            --darker: #e2e8f0;
+            --card-bg: #ffffff;
+            --border: #cbd5e1;
+            --text: #1e293b;
+            --text-secondary: #475569;
+            background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 12px 0;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.4);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .light-theme header {
+            background: rgba(255, 255, 255, 0.95);
+            border-bottom: 1px solid #cbd5e1;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 25px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .logo i {
+            font-size: 28px;
+            color: var(--primary);
+        }
+
+        .light-theme .logo {
+            color: var(--dark);
+        }
+
+        .exam-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .timer {
+            background: rgba(239, 68, 68, 0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .timer i {
+            color: var(--danger);
+        }
+
+        .camera-feed-header {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 10px rgba(37, 99, 235, 0.5);
+        }
+
+        .camera-feed-header video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .theme-toggle {
+            background: rgba(37, 99, 235, 0.15);
+            border: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--primary);
+            font-size: 20px;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(37, 99, 235, 0.25);
+        }
+
+        /* Main Content */
+        .main-content {
+            min-height: calc(100vh - 180px);
+            padding: 30px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Exam Layout */
+        .exam-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 992px) {
+            .exam-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Passage Section */
+        .passage-section {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(37, 99, 235, 0.2);
+            height: 600px;
+            overflow-y: auto;
+        }
+
+        .light-theme .passage-section {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(203, 213, 225, 0.6);
+        }
+
+        .section-title {
+            font-size: 24px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--primary);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .passage-content {
+            line-height: 1.8;
+            font-size: 17px;
+        }
+
+        .passage-content p {
+            margin-bottom: 20px;
+        }
+
+        /* Questions Section */
+        .questions-section {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(37, 99, 235, 0.2);
+            height: 600px;
+            overflow-y: auto;
+        }
+
+        .light-theme .questions-section {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(203, 213, 225, 0.6);
+        }
+
+        .question {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .question:last-child {
+            border-bottom: none;
+        }
+
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border-radius: 8px;
+            background: rgba(30, 41, 59, 0.5);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .light-theme .option {
+            background: rgba(241, 245, 249, 0.5);
+        }
+
+        .option:hover {
+            background: rgba(37, 99, 235, 0.2);
+        }
+
+        .option input[type="radio"],
+        .option input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Navigation */
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            background: linear-gradient(135deg, var(--primary), #1d4ed8);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(29, 78, 216, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .btn:disabled {
+            background: rgba(148, 163, 184, 0.5);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(15, 23, 42, 0.9);
+            color: var(--text-secondary);
+            padding: 25px;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            font-size: 16px;
+            margin-top: 40px;
+        }
+
+        .light-theme footer {
+            background: rgba(255, 255, 255, 0.9);
+            color: #475569;
+            border-top: 1px solid #cbd5e1;
+        }
+
+        /* Section Tabs */
+        .section-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .section-tab {
+            padding: 12px 20px;
+            background: rgba(30, 41, 59, 0.7);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .light-theme .section-tab {
+            background: rgba(241, 245, 249, 0.7);
+        }
+
+        .section-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            display: none;
+        }
+
+        .modal {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .light-theme .modal {
+            background: white;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .modal-text {
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+        }
+
+        /* Question Types */
+        .matching-headings, .matching-features, .matching-sentence-endings {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .matching-item {
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .short-answer input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: rgba(30, 41, 59, 0.5);
+            color: var(--text);
+        }
+
+        .light-theme .short-answer input {
+            background: rgba(241, 245, 249, 0.7);
+            color: #1e293b;
+        }
+
+        /* Progress Indicator */
+        .progress-indicator {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            background: var(--card-bg);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+
+        .progress-dot {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+            background: rgba(148, 163, 184, 0.2);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .progress-dot.answered {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary-light);
+        }
+
+        .progress-dot.current {
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.5);
+        }
+
+        .progress-dot:hover {
+            transform: scale(1.1);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+            
+            .exam-info {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .section-tabs {
+                flex-wrap: wrap;
+            }
+            
+            .navigation {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .matching-headings, .matching-features, .matching-sentence-endings {
+                grid-template-columns: 1fr;
+            }
+            
+            .progress-indicator {
+                gap: 5px;
+            }
+            
+            .progress-dot {
+                width: 30px;
+                height: 30px;
+                font-size: 12px;
+            }
+        }
+
+
+
+
+    /* Vurğulama stilləri */
+    .highlight {
+        background-color: rgba(255, 255, 0, 0.3);
+        padding: 2px 1px;
+        border-radius: 3px;
+        cursor: pointer;
+    }
+    
+    .highlight.yellow { background-color: rgba(255, 255, 0, 0.3); }
+    .highlight.green { background-color: rgba(0, 255, 0, 0.3); }
+    .highlight.blue { background-color: rgba(0, 0, 255, 0.3); }
+    .highlight.pink { background-color: rgba(255, 0, 255, 0.3); }
+    
+    /* Qeyd ikoncuğu */
+    .note-indicator {
+        position: relative;
+        display: inline-block;
+    }
+    
+    .note-indicator::after {
+        content: "📝";
+        font-size: 12px;
+        margin-left: 2px;
+        vertical-align: super;
+    }
+    
+    /* Kontekst menyu */
+    .context-menu {
+        position: absolute;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        z-index: 1000;
+        min-width: 150px;
+        display: none;
+    }
+    
+    .light-theme .context-menu {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+    }
+    
+    .context-menu-item {
+        padding: 10px 15px;
+        cursor: pointer;
+        color: var(--dark);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .light-theme .context-menu-item {
+        color: var(--text);
+    }
+    
+    .context-menu-item:hover {
+        background-color: rgba(37, 99, 235, 0.1);
+    }
+    
+    .color-options {
+        display: none;
+        position: absolute;
+        left: 100%;
+        top: 0;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        padding: 5px;
+        z-index: 1001;
+    }
+    
+    .light-theme .color-options {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+    }
+    
+    .color-option {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        margin: 5px;
+        cursor: pointer;
+        display: inline-block;
+    }
+    
+    .color-option.yellow { background-color: rgba(255, 255, 0, 0.5); }
+    .color-option.green { background-color: rgba(0, 255, 0, 0.5); }
+    .color-option.blue { background-color: rgba(0, 0, 255, 0.5); }
+    .color-option.pink { background-color: rgba(255, 0, 255, 0.5); }
+    
+    /* Qeyd modalı */
+    .note-modal {
+        display: none;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: var(--card-bg);
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+        z-index: 1002;
+        width: 350px;
+        max-width: 90%;
+    }
+    
+    .light-theme .note-modal {
+        background: white;
+        border: 1px solid var(--border);
+    }
+    
+    .note-modal textarea {
+        width: 100%;
+        height: 120px;
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 8px;
+        background: rgba(30, 41, 59, 0.5);
+        color: var(--text);
+        border: 1px solid var(--border);
+        resize: vertical;
+    }
+    
+    .light-theme .note-modal textarea {
+        background: rgba(241, 245, 249, 0.7);
+        color: #1e293b;
+    }
+    
+    .note-modal-buttons {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+    }
+    
+    /* Qeyd tooltip */
+    .note-tooltip {
+        position: absolute;
+        background: white;
+        border: 1px solid #ccc;
+        padding: 10px;
+        border-radius: 6px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        z-index: 1003;
+        max-width: 250px;
+        display: none;
+        color: #333;
+        font-size: 14px;
+    }
+
+
+
+
+
+
+        
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-globe-americas"></i>
+                <span>IELTS İmtahan Platforması</span>
+            </div>
+            <div class="exam-info">
+                <div class="timer">
+                    <i class="fas fa-clock"></i>
+                    <span id="exam-timer">60:00</span>
+                </div>
+                <div class="camera-feed-header">
+                    <video id="header-camera" autoplay muted></video>
+                </div>
+                <button class="theme-toggle" id="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="section-tabs">
+            <div class="section-tab active" data-section="1">Bölmə 1</div>
+            <div class="section-tab" data-section="2">Bölmə 2</div>
+            <div class="section-tab" data-section="3">Bölmə 3</div>
+        </div>
+        
+        <div class="exam-container">
+            <div class="passage-section">
+                <h3 class="section-title">
+                    <i class="fas fa-book-open"></i>
+                    Oxuma Mətni - Bölmə 1
+                </h3>
+                <div class="passage-content">
+                    <h4>Kosmosa Səfər: İnsanın Ən Böyük Macərası</h4>
+                    <p>İnsanın kosmosa səfəri XX əsrin ən böyük elmi nailiyyətlərindən biridir. İlk dəfə 1957-ci ildə Sovet İttifaqı tərəfindən orbitə buraxılan "Sputnik 1" süni peyki insanlığın kosmosa doğru ilk addımı oldu. Bundan dörd il sonra, 12 aprel 1961-ci ildə Yuri Qaqarin "Vostok 1" gəmisi ilə Yer kürəsini orbitdə dövrə vuraraq tarixə ilk kosmonavt kimi düşdü.</p>
+                    
+                    <p>ABŞ isə öz kosmik proqramını inkişaf etdirərək 1969-cu ildə "Apollo 11" missiyası ilə Aya insanlı enişi həyata keçirdi. Nil Armstronq və Baz Oldrin Aya ayaq basan ilk insanlar oldular. Bu, insanlıq tarixində böyük bir nöqtə oldu və kosmik tədqiqatlarda ABŞ-nin üstünlüyünü nümayiş etdirdi.</p>
+                    
+                    <p>Müasir dövrdə kosmik tədqiqatlar daha çox beynəlxalq əməkdaşlıq və özəl şirkətlərin iştirakı ilə həyata keçirilir. Beynəlxalq Kosmik Stansiya (ISS) bir çox ölkələrin birgə layihəsi olaraq, kosmosda daimi insan iştirakı ilə elmi tədqiqatlar aparmaqdadır. Özəl şirkətlər, o cümlədən SpaceX və Blue Origin, kosmosa çıxışı daha sərfəli və əlçatan etmək üçün çalışırlar.</p>
+                </div>
+            </div>
+            
+            <div class="questions-section">
+                <h3 class="section-title">
+                    <i class="fas fa-question-circle"></i>
+                    Suallar - Bölmə 1
+                </h3>
+                
+                <div class="questions-list">
+                    <!-- Multiple Choice -->
+                    <div class="question" data-question-id="1">
+                        <div class="question-text">1. İlk süni peyk hansı ildə orbitə buraxılmışdır?</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q1" value="a"> a) 1955
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q1" value="b"> b) 1957
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q1" value="c"> c) 1961
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q1" value="d"> d) 1969
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- True/False/Not Given -->
+                    <div class="question" data-question-id="2">
+                        <div class="question-text">2. Yuri Qaqarin kosmosa uçduğu zaman "Apollo 11" gəmisindən istifadə etmişdir.</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q2" value="true"> True
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q2" value="false"> False
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q2" value="not-given"> Not Given
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Matching Headings -->
+                    <div class="question" data-question-id="3">
+                        <div class="question-text">3. Aşağıdakı başlıqları mətnin hissələri ilə uyğunlaşdırın:</div>
+                        <div class="matching-headings">
+                            <div>
+                                <div class="matching-item">A. İlk kosmik uçuş</div>
+                                <div class="matching-item">B. Aya eniş</div>
+                                <div class="matching-item">C. Müasir dövr</div>
+                            </div>
+                            <div>
+                                <div class="matching-item">
+                                    <select name="q3_a">
+                                        <option value="">Seçin</option>
+                                        <option value="I">I. Beynəlxalq əməkdaşlıq</option>
+                                        <option value="II">II. Tarixi nailiyyət</option>
+                                        <option value="III">III. İlk addım</option>
+                                    </select>
+                                </div>
+                                <div class="matching-item">
+                                    <select name="q3_b">
+                                        <option value="">Seçin</option>
+                                        <option value="I">I. Beynəlxalq əməkdaşlıq</option>
+                                        <option value="II">II. Tarixi nailiyyət</option>
+                                        <option value="III">III. İlk addım</option>
+                                    </select>
+                                </div>
+                                <div class="matching-item">
+                                    <select name="q3_c">
+                                        <option value="">Seçin</option>
+                                        <option value="I">I. Beynəlxalq əməkdaşlıq</option>
+                                        <option value="II">II. Tarixi nailiyyət</option>
+                                        <option value="III">III. İlk addım</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Yes/No/Not Given -->
+                    <div class="question" data-question-id="4">
+                        <div class="question-text">4. Mətnə əsasən, SpaceX və Blue Origin dövlət tərəfindən maliyyələşdirilir.</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q4" value="yes"> Yes
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q4" value="no"> No
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q4" value="not-given"> Not Given
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Short Answer -->
+                    <div class="question" data-question-id="5">
+                        <div class="question-text">5. Aya ilk dəfə ayaq basan insanların sayını yazın.</div>
+                        <div class="short-answer">
+                            <input type="text" name="q5" placeholder="Cavabınız...">
+                        </div>
+                    </div>
+                    
+                    <!-- Summary Completion -->
+                    <div class="question" data-question-id="6">
+                        <div class="question-text">6. Aşağıdakı xülasəni mətndən istifadə edərək tamamlayın:</div>
+                        <p style="margin: 15px 0; line-height: 1.6;">
+                            İnsanın kosmosa səfəri XX əsrin ən böyük nailiyyətlərindən biridir. İlk süni peyk <input type="text" name="q6_a" style="width: 80px; padding: 5px;">-ci ildə orbitə buraxıldı. İlk insanlı kosmik uçuş isə <input type="text" name="q6_b" style="width: 80px; padding: 5px;">-ci ildə həyata keçirildi. Aya ilk eniş <input type="text" name="q6_c" style="width: 80px; padding: 5px;">-cu ildə baş verdi.
+                        </p>
+                    </div>
+                    
+                    <!-- Matching Sentence Endings -->
+                    <div class="question" data-question-id="7">
+                        <div class="question-text">7. Cümlələrin sonluqlarını uyğunlaşdırın:</div>
+                        <div class="matching-sentence-endings">
+                            <div>
+                                <div class="matching-item">A. İlk süni peyk...</div>
+                                <div class="matching-item">B. Yuri Qaqarin...</div>
+                                <div class="matching-item">C. Apollo 11 missiyası...</div>
+                            </div>
+                            <div>
+                                <div class="matching-item">
+                                    <select name="q7_a">
+                                        <option value="">Seçin</option>
+                                        <option value="I">I. 1961-ci ildə kosmosa uçdu</option>
+                                        <option value="II">II. 1957-ci ildə orbitə buraxıldı</option>
+                                        <option value="III">III. Aya ilk insanlı enişi həyata keçirdi</option>
+                                    </select>
+                                </div>
+                                <div class="matching-item">
+                                    <select name="q7_b">
+                                        <option value="">Seçin</option>
+                                        <option value="I">I. 1961-ci ildə kosmosa uçdu</option>
+                                        <option value="II">II. 1957-ci ildə orbitə buraxıldı</option>
+                                        <option value="III">III. Aya ilk insanlı enişi həyata keçirdi</option>
+                                    </select>
+                                </div>
+                                <div class="matching-item">
+                                    <select name="q7_c">
+                                        <option value="">Seçin</option>
+                                        <option value="I">I. 1961-ci ildə kosmosa uçdu</option>
+                                        <option value="II">II. 1957-ci ildə orbitə buraxıldı</option>
+                                        <option value="III">III. Aya ilk insanlı enişi həyata keçirdi</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Multiple Choice (Multiple Answers) -->
+                    <div class="question" data-question-id="8">
+                        <div class="question-text">8. Mətnə əsasən, aşağıdakılardan hansı doğrudur? (İki variant seçin)</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="checkbox" name="q8" value="a"> a) İlk süni peyk ABŞ tərəfindən buraxılmışdır
+                            </label>
+                            <label class="option">
+                                <input type="checkbox" name="q8" value="b"> b) Yuri Qaqarin Yer kürəsini orbitdə dövrə vurmuşdur
+                            </label>
+                            <label class="option">
+                                <input type="checkbox" name="q8" value="c"> c) Aya ilk eniş 1969-cu ildə baş vermişdir
+                            </label>
+                            <label class="option">
+                                <input type="checkbox" name="q8" value="d"> d) Beynəlxalq Kosmik Stansiya yalnız ABŞ tərəfindən idarə olunur
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Daha çox sual növləri burada əlavə edilə bilər -->
+                </div>
+                
+                <div class="navigation">
+                    <button class="btn btn-secondary" id="prev-btn">
+                        <i class="fas fa-arrow-left"></i> Əvvəlki
+                    </button>
+                    <button class="btn" id="next-btn">
+                        Növbəti <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <button class="btn" id="finish-btn" disabled>
+                        <i class="fas fa-flag-checkered"></i> İmtahanı Bitir
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Progress Indicator -->
+        <div class="progress-indicator">
+            <!-- 40 sual üçün 40 dairə -->
+            <!-- JavaScript ilə dinamik olaraq doldurulacaq -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 IELTS İmtahan Platforması. Bütün hüquqlar qorunur. Təhlükəsiz imtahan mühiti.</p>
+            <p>IELTS Cambridge Universiteti ESOL, British Council və IDP Education Australia-nın qeydə alınmış ticarət nişanıdır.</p>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="confirmation-modal">
+        <div class="modal">
+            <h3 class="modal-title">İmtahanı Bitirmək</h3>
+            <p class="modal-text">İmtahanı bitirmək istədiyinizə əminsiniz? Bu əməliyyat geri alına bilməz. Cavablarınız yoxlanılacaq və nəticə hesablanacaq.</p>
+            <div class="modal-buttons">
+                <button class="btn btn-secondary" id="modal-cancel">Ləğv Et</button>
+                <button class="btn" id="modal-confirm">Təsdiq Et</button>
+            </div>
+        </div>
+    </div>
+<!-- Kontekst menyu -->
+<div class="context-menu" id="context-menu">
+    <div class="context-menu-item" id="highlight-option">
+        <i class="fas fa-highlighter"></i> Vurğula
+        <div class="color-options" id="color-options">
+            <div class="color-option yellow" data-color="yellow"></div>
+            <div class="color-option green" data-color="green"></div>
+            <div class="color-option blue" data-color="blue"></div>
+            <div class="color-option pink" data-color="pink"></div>
+        </div>
+    </div>
+    <div class="context-menu-item" id="add-note-option">
+        <i class="fas fa-sticky-note"></i> Qeyd əlavə et
+    </div>
+</div>
+
+<!-- Qeyd modalı -->
+<div class="note-modal" id="note-modal">
+    <h3>Qeyd əlavə et</h3>
+    <textarea id="note-text" placeholder="Qeydinizi buraya yazın..."></textarea>
+    <div class="note-modal-buttons">
+        <button class="btn btn-secondary" id="note-cancel">Ləğv et</button>
+        <button class="btn" id="note-save">Yadda saxla</button>
+    </div>
+</div>
+
+<!-- Qeyd tooltip -->
+<div class="note-tooltip" id="note-tooltip"></div>
+
+<script>
+// ================= İmtahan əsas funksiyalar =================
+let examTime = 60 * 60; // 60 dəq
+let currentSection = 1;
+let cameraStream = null;
+let answeredQuestions = new Set();
+let totalQuestions = 40;
+
+const examTimer = document.getElementById('exam-timer');
+const headerCamera = document.getElementById('header-camera');
+const themeToggle = document.getElementById('theme-toggle');
+const sectionTabs = document.querySelectorAll('.section-tab');
+const prevBtn = document.getElementById('prev-btn');
+const nextBtn = document.getElementById('next-btn');
+const finishBtn = document.getElementById('finish-btn');
+const confirmationModal = document.getElementById('confirmation-modal');
+const modalCancel = document.getElementById('modal-cancel');
+const modalConfirm = document.getElementById('modal-confirm');
+const progressIndicator = document.querySelector('.progress-indicator');
+
+// Başlat
+document.addEventListener('DOMContentLoaded', function () {
+    startCamera();
+    startTimer();
+    enableSecurity();
+    createProgressIndicator();
+    switchSection(1);
+
+    themeToggle.addEventListener('click', toggleTheme);
+    sectionTabs.forEach(tab => tab.addEventListener('click', () => switchSection(tab.dataset.section)));
+    prevBtn.addEventListener('click', goToPrevSection);
+    nextBtn.addEventListener('click', goToNextSection);
+    finishBtn.addEventListener('click', showConfirmationModal);
+    modalCancel.addEventListener('click', hideConfirmationModal);
+    modalConfirm.addEventListener('click', submitExam);
+
+    trackAnswerChanges();
+
+    // Highlight və Note funksiyaları da burda işə düşür
+    initHighlightAndNotes();
+});
+
+// ================== Kamera ==================
+async function startCamera() {
+    try {
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: 'user', width: { ideal: 320 }, height: { ideal: 240 } },
+            audio: false
+        });
+        headerCamera.srcObject = cameraStream;
+    } catch (err) {
+        console.error('Kamera xətası:', err);
+    }
+}
+
+// ================== Timer ==================
+function startTimer() {
+    const timerInterval = setInterval(() => {
+        examTime--;
+        if (examTime <= 0) {
+            clearInterval(timerInterval);
+            submitExam();
+            return;
+        }
+        const minutes = Math.floor(examTime / 60);
+        const seconds = examTime % 60;
+        examTimer.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        if (examTime <= 300) examTimer.style.color = '#ef4444';
+        if (examTime === 60) finishBtn.disabled = false;
+    }, 1000);
+}
+
+// ================== Bölmələr ==================
+function switchSection(sectionNumber) {
+    currentSection = parseInt(sectionNumber);
+    sectionTabs.forEach(tab => {
+        tab.classList.toggle('active', tab.dataset.section == sectionNumber);
+    });
+    prevBtn.style.visibility = currentSection === 1 ? 'hidden' : 'visible';
+    nextBtn.style.visibility = currentSection === 3 ? 'hidden' : 'visible';
+
+    const passageTitle = document.querySelector('.passage-section .section-title');
+    const passageContent = document.querySelector('.passage-content');
+    const questionsTitle = document.querySelector('.questions-section .section-title');
+    passageTitle.innerHTML = `<i class="fas fa-book-open"></i> Oxuma Mətni - Bölmə ${sectionNumber}`;
+    questionsTitle.innerHTML = `<i class="fas fa-question-circle"></i> Suallar - Bölmə ${sectionNumber}`;
+
+    passageContent.innerHTML = `
+        <h4>Bölmə ${sectionNumber} Mətni</h4>
+        <p>Bu, Bölmə ${sectionNumber} üçün test mətnidir. Hər bölmədə fərqli suallar olur.</p>
+    `;
+}
+function goToPrevSection() { if (currentSection > 1) switchSection(currentSection - 1); }
+function goToNextSection() { if (currentSection < 3) switchSection(currentSection + 1); }
+
+// ================== Exam Modal ==================
+function showConfirmationModal() { confirmationModal.style.display = 'flex'; }
+function hideConfirmationModal() { confirmationModal.style.display = 'none'; }
+function submitExam() {
+    if (cameraStream) cameraStream.getTracks().forEach(track => track.stop());
+    alert('Cavablar təqdim edildi!');
+    setTimeout(() => window.location.href = 'dashboard.html', 2000);
+}
+
+// ================== Tema ==================
+function toggleTheme() {
+    document.body.classList.toggle('light-theme');
+    themeToggle.innerHTML = document.body.classList.contains('light-theme')
+        ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
+}
+
+// ================== Təhlükəsizlik ==================
+function enableSecurity() {
+    document.addEventListener('contextmenu', (e) => {
+        if (!e.target.closest('.passage-content')) e.preventDefault();
+    });
+    document.addEventListener('selectstart', (e) => {
+        if (!e.target.closest('.passage-content')) e.preventDefault();
+    });
+    document.addEventListener('copy', (e) => {
+        if (!e.target.closest('.passage-content')) e.preventDefault();
+    });
+}
+
+// ================== Progress ==================
+function createProgressIndicator() {
+    for (let i = 1; i <= totalQuestions; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'progress-dot';
+        dot.textContent = i;
+        dot.dataset.questionId = i;
+        dot.addEventListener('click', () => scrollToQuestion(i));
+        progressIndicator.appendChild(dot);
+    }
+}
+function scrollToQuestion(id) {
+    const el = document.querySelector(`[data-question-id="${id}"]`);
+    if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        document.querySelectorAll('.progress-dot').forEach(dot => dot.classList.remove('current'));
+        document.querySelector(`.progress-dot[data-question-id="${id}"]`).classList.add('current');
+    }
+}
+function trackAnswerChanges() {
+    document.querySelectorAll('input, select').forEach(el => {
+        el.addEventListener('change', (e) => {
+            const q = e.target.closest('.question');
+            if (!q) return;
+            answeredQuestions.add(parseInt(q.dataset.questionId));
+            updateProgressIndicator();
+        });
+    });
+}
+function updateProgressIndicator() {
+    document.querySelectorAll('.progress-dot').forEach(dot => {
+        const id = parseInt(dot.dataset.questionId);
+        dot.classList.toggle('answered', answeredQuestions.has(id));
+    });
+    if (answeredQuestions.size >= totalQuestions) finishBtn.disabled = false;
+}
+
+// ================== Highlight & Notes ==================
+function initHighlightAndNotes() {
+    const passageContent = document.querySelector('.passage-content');
+    const contextMenu = document.getElementById('context-menu');
+    const colorOptions = document.getElementById('color-options');
+    const noteModal = document.getElementById('note-modal');
+    const noteText = document.getElementById('note-text');
+    const noteCancel = document.getElementById('note-cancel');
+    const noteSave = document.getElementById('note-save');
+    const noteTooltip = document.getElementById('note-tooltip');
+    const highlightOption = document.getElementById('highlight-option');
+    const addNoteOption = document.getElementById('add-note-option');
+
+    let currentSelection = null;
+    let selectedColor = 'yellow';
+
+    passageContent.addEventListener('mouseup', () => {
+        const selection = window.getSelection();
+        if (selection.toString().trim().length > 0) {
+            currentSelection = { text: selection.toString(), range: selection.getRangeAt(0) };
+        } else currentSelection = null;
+    });
+
+    passageContent.addEventListener('contextmenu', (e) => {
+        if (currentSelection) {
+            e.preventDefault();
+            contextMenu.style.display = 'block';
+            contextMenu.style.left = e.pageX + 'px';
+            contextMenu.style.top = e.pageY + 'px';
+        }
+    });
+
+    highlightOption.addEventListener('click', () => {
+        colorOptions.style.display = colorOptions.style.display === 'block' ? 'none' : 'block';
+    });
+
+    document.querySelectorAll('.color-option').forEach(option => {
+        option.addEventListener('click', function (e) {
+            e.stopPropagation();
+            selectedColor = this.getAttribute('data-color');
+            highlightSelection(selectedColor);
+            contextMenu.style.display = 'none';
+            colorOptions.style.display = 'none';
+        });
+    });
+
+    addNoteOption.addEventListener('click', () => {
+        contextMenu.style.display = 'none';
+        noteModal.style.display = 'block';
+    });
+    noteCancel.addEventListener('click', () => { noteModal.style.display = 'none'; noteText.value = ''; });
+    noteSave.addEventListener('click', () => {
+        const noteContent = noteText.value.trim();
+        if (noteContent) {
+            addNoteToSelection(noteContent);
+            noteModal.style.display = 'none';
+            noteText.value = '';
+        }
+    });
+
+    function highlightSelection(color) {
+        if (currentSelection) {
+            const span = document.createElement('span');
+            span.className = `highlight ${color}`;
+            try { currentSelection.range.surroundContents(span); }
+            catch { alert("Seçim çox genişdir. Kiçik hissə seç."); }
+        }
+    }
+    function addNoteToSelection(noteContent) {
+        if (currentSelection) {
+            const span = document.createElement('span');
+            span.className = `highlight ${selectedColor} note-indicator`;
+            span.setAttribute('data-note', noteContent);
+            try { currentSelection.range.surroundContents(span); }
+            catch { alert("Seçim çox genişdir. Kiçik hissə seç."); return; }
+
+            span.addEventListener('mouseenter', (e) => {
+                noteTooltip.textContent = noteContent;
+                noteTooltip.style.display = 'block';
+                noteTooltip.style.left = e.pageX + 'px';
+                noteTooltip.style.top = (e.pageY - 40) + 'px';
+            });
+            span.addEventListener('mouseleave', () => noteTooltip.style.display = 'none');
+        }
+    }
+
+    document.addEventListener('click', (e) => {
+        if (!contextMenu.contains(e.target)) {
+            contextMenu.style.display = 'none';
+            colorOptions.style.display = 'none';
+        }
+    });
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS İmtahan Platforması</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --secondary: #3b82f6;
+            --dark: #0f172a;
+            --darker: #020617;
+            --light: #f8fafc;
+            --card-bg: #1e293b;
+            --border: #334155;
+            --text: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --correct: #22c55e;
+            --incorrect: #ef4444;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--darker), var(--dark));
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body.light-theme {
+            --dark: #f1f5f9;
+            --darker: #e2e8f0;
+            --card-bg: #ffffff;
+            --border: #cbd5e1;
+            --text: #1e293b;
+            --text-secondary: #475569;
+            background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 12px 0;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.4);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .light-theme header {
+            background: rgba(255, 255, 255, 0.95);
+            border-bottom: 1px solid #cbd5e1;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 25px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .logo i {
+            font-size: 28px;
+            color: var(--primary);
+        }
+
+        .light-theme .logo {
+            color: var(--dark);
+        }
+
+        .header-center {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .date-time {
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .camera-preview {
+            width: 144px;
+            height: 120px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #0a1428;
+            border: 2px solid rgba(37, 99, 235, 0.5);
+        }
+
+        .camera-preview video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .theme-toggle {
+            background: rgba(37, 99, 235, 0.15);
+            border: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--primary);
+            font-size: 20px;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(37, 99, 235, 0.25);
+        }
+
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), #1d4ed8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        /* Main Content */
+        .main-content {
+            min-height: calc(100vh - 120px);
+            padding: 30px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Page Sections */
+        .page {
+            display: none;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Login Page */
+        .login-container {
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .light-theme .login-container {
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .login-title {
+            font-size: 32px;
+            margin-bottom: 30px;
+            color: var(--primary);
+        }
+
+        .light-theme .login-title {
+            color: var(--primary);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(20, 30, 50, 0.7);
+            border: 1px solid rgba(37, 99, 235, 0.3);
+            border-radius: 8px;
+            font-size: 16px;
+            color: var(--text);
+        }
+
+        .light-theme .form-control {
+            background: rgba(241, 245, 249, 0.7);
+            color: #1e293b;
+        }
+
+        .camera-section {
+            margin: 30px 0;
+        }
+
+        .camera-view {
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            position: relative;
+            aspect-ratio: 16/9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed rgba(37, 99, 235, 0.5);
+        }
+
+        .camera-view video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .camera-icon {
+            font-size: 60px;
+            color: rgba(255, 255, 255, 0.2);
+        }
+
+        .camera-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            background: linear-gradient(135deg, var(--primary), #1d4ed8);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(29, 78, 216, 0.4);
+        }
+
+        .btn-block {
+            display: block;
+            width: 100%;
+        }
+
+        /* Dashboard */
+        .dashboard-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .dashboard-title {
+            color: var(--primary);
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .dashboard-subtitle {
+            color: var(--text-secondary);
+            font-size: 18px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .module-card {
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 1px solid rgba(37, 99, 235, 0.3);
+            position: relative;
+            height: 280px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .light-theme .module-card {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(203, 213, 225, 0.6);
+        }
+
+        .module-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+
+        .module-header {
+            padding: 22px;
+            color: white;
+            font-weight: 600;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .listening { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+        .reading { background: linear-gradient(135deg, #10b981, #047857); }
+        .writing { background: linear-gradient(135deg, #f59e0b, #d97706); }
+
+        .module-body {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .module-info {
+            color: var(--text-secondary);
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .module-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .module-stats {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        /* Warning Page */
+        .warning-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px;
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 16px;
+            border: 1px solid rgba(37, 99, 235, 0.3);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .light-theme .warning-container {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(203, 213, 225, 0.6);
+        }
+
+        .warning-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .warning-icon {
+            font-size: 80px;
+            color: var(--warning);
+            margin-bottom: 20px;
+        }
+
+        .warning-title {
+            font-size: 36px;
+            color: var(--warning);
+            margin-bottom: 15px;
+        }
+
+        .warning-subtitle {
+            color: var(--text-secondary);
+            font-size: 20px;
+        }
+
+        .warning-content {
+            background: rgba(245, 158, 11, 0.1);
+            padding: 30px;
+            border-radius: 12px;
+            border-left: 4px solid var(--warning);
+            margin-bottom: 40px;
+        }
+
+        .warning-rules {
+            list-style: none;
+        }
+
+        .warning-rules li {
+            margin-bottom: 20px;
+            padding-left: 35px;
+            position: relative;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        .warning-rules li i {
+            position: absolute;
+            left: 0;
+            top: 5px;
+            color: var(--warning);
+            font-size: 24px;
+        }
+
+        .warning-actions {
+            display: flex;
+            justify-content: center;
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, var(--warning), #d97706);
+            padding: 16px 50px;
+            font-size: 20px;
+        }
+
+        /* Exam Container */
+        .exam-container {
+            display: flex;
+            flex-direction: column;
+            height: calc(100vh - 120px);
+        }
+
+        .exam-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 25px;
+            background: rgba(15, 23, 42, 0.9);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .exam-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 24px;
+            color: var(--primary);
+        }
+
+        .light-theme .exam-title {
+            color: var(--primary);
+        }
+
+        .security-alert {
+            background: rgba(239, 68, 68, 0.15);
+            color: #ef4444;
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin: 0 25px 15px;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Question Navigation */
+        .question-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 15px;
+            background: rgba(15, 23, 42, 0.8);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .question-dot {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(30, 41, 59, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 2px solid var(--primary);
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 16px;
+        }
+
+        .light-theme .question-dot {
+            background: rgba(255, 255, 255, 0.7);
+        }
+
+        .question-dot.answered {
+            background: var(--primary);
+            color: white;
+        }
+
+        .question-dot.current {
+            transform: scale(1.2);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.5);
+        }
+
+        .section-dot {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(30, 41, 59, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 3px solid var(--warning);
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 18px;
+            margin: 0 10px;
+        }
+
+        .light-theme .section-dot {
+            background: rgba(255, 255, 255, 0.7);
+        }
+
+        .section-dot.active {
+            background: var(--warning);
+            color: white;
+        }
+
+        /* Reading Layout */
+        .reading-container {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .passage-panel {
+            flex: 1;
+            padding: 25px;
+            overflow-y: auto;
+            border-right: 1px solid var(--border);
+        }
+
+        .light-theme .passage-panel {
+            border-right: 1px solid #cbd5e1;
+        }
+
+        .passage-title {
+            font-size: 28px;
+            margin-bottom: 25px;
+            color: var(--primary);
+        }
+
+        .passage-content {
+            line-height: 1.8;
+            font-size: 18px;
+        }
+
+        .passage-content p {
+            margin-bottom: 25px;
+        }
+
+        .questions-panel {
+            width: 50%;
+            padding: 25px;
+            overflow-y: auto;
+            background: rgba(15, 23, 42, 0.5);
+        }
+
+        .light-theme .questions-panel {
+            background: rgba(241, 245, 249, 0.7);
+        }
+
+        .question-group {
+            margin-bottom: 40px;
+        }
+
+        .group-title {
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: var(--primary);
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .question {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(30, 41, 59, 0.5);
+            border-radius: 12px;
+            border: 1px solid rgba(37, 99, 235, 0.2);
+        }
+
+        .light-theme .question {
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(203, 213, 225, 0.6);
+        }
+
+        .question-text {
+            font-size: 18px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .options {
+            display: grid;
+            gap: 15px;
+        }
+
+        .option {
+            padding: 15px;
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(37, 99, 235, 0.2);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .light-theme .option {
+            background: rgba(241, 245, 249, 0.7);
+        }
+
+        .option:hover {
+            background: rgba(37, 99, 235, 0.2);
+            border-color: var(--primary);
+        }
+
+        .option.selected {
+            background: rgba(37, 99, 235, 0.3);
+            border-color: var(--primary);
+            font-weight: 500;
+        }
+
+        /* Exam Footer */
+        .exam-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: rgba(15, 23, 42, 0.9);
+            border-top: 1px solid var(--border);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Results Page */
+        .results-container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 40px;
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid rgba(37, 99, 235, 0.3);
+        }
+
+        .light-theme .results-container {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(203, 213, 225, 0.6);
+        }
+
+        .results-icon {
+            font-size: 80px;
+            color: var(--success);
+            margin-bottom: 25px;
+        }
+
+        .results-title {
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: var(--success);
+        }
+
+        .results-message {
+            font-size: 20px;
+            line-height: 1.7;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(15, 23, 42, 0.9);
+            color: var(--text-secondary);
+            padding: 25px;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            font-size: 16px;
+        }
+
+        .light-theme footer {
+            background: rgba(255, 255, 255, 0.9);
+            color: #475569;
+            border-top: 1px solid #cbd5e1;
+        }
+
+        /* Profile Modal */
+        .profile-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            display: none;
+        }
+
+        .profile-content {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .light-theme .profile-content {
+            background: white;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), #1d4ed8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 40px;
+            margin: 0 auto 20px;
+        }
+
+        .profile-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .info-item {
+            margin-bottom: 15px;
+        }
+
+        .info-label {
+            font-weight: 500;
+            margin-bottom: 5px;
+            color: var(--text-secondary);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .reading-container {
+                flex-direction: column;
+            }
+            
+            .passage-panel, .questions-panel {
+                width: 100%;
+                height: 50vh;
+            }
+            
+            .passage-panel {
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .modules-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .question-nav {
+                gap: 8px;
+            }
+            
+            .question-dot {
+                width: 35px;
+                height: 35px;
+                font-size: 14px;
+            }
+            
+            .section-dot {
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-globe-americas"></i>
+                <span>IELTS Exam</span>
+            </div>
+            <div class="header-center">
+                <div class="date-time" id="date-time">
+                    <i class="fas fa-calendar"></i>
+                    <span id="current-date"></span>
+                    <i class="fas fa-clock"></i>
+                    <span id="current-time"></span>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="camera-preview" id="header-camera">
+                    <video id="header-camera-feed" autoplay playsinline muted></video>
+                </div>
+                <button class="theme-toggle" id="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="user-avatar" id="user-avatar">A</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Login Page -->
+        <div class="page active" id="login-page">
+            <div class="login-container">
+                <h2 class="login-title"><i class="fas fa-sign-in-alt"></i> IELTS İmtahan Platforması</h2>
+                
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="username">İstifadəçi adı</label>
+                        <input type="text" id="username" class="form-control" placeholder="İstifadəçi adınızı daxil edin" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Parol</label>
+                        <input type="password" id="password" class="form-control" placeholder="Parolunuzu daxil edin" required>
+                    </div>
+                    
+                    <div class="camera-section">
+                        <div class="camera-view" id="camera-view">
+                            <i class="fas fa-camera camera-icon"></i>
+                            <video id="camera-feed" autoplay playsinline style="display:none;"></video>
+                        </div>
+                        <div class="camera-controls">
+                            <button type="button" class="btn" id="start-camera">
+                                <i class="fas fa-camera"></i> Kameranı Aç
+                            </button>
+                            <button type="button" class="btn" id="capture-photo" disabled>
+                                <i class="fas fa-camera-retro"></i> Şəkil Çək
+                            </button>
+                        </div>
+                        <canvas id="photo-canvas" style="display:none;"></canvas>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-block">
+                        <i class="fas fa-lock"></i> Daxil Ol
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Dashboard Page -->
+        <div class="page" id="dashboard-page">
+            <div class="dashboard-header">
+                <h2 class="dashboard-title">IELTS İmtahan Mərkəzi</h2>
+                <p class="dashboard-subtitle">İmtahan bölmələrinizə başlamaq üçün aşağıdakı seçimlərdən birini seçin</p>
+            </div>
+            
+            <div class="modules-grid">
+                <div class="module-card" data-module="listening">
+                    <div class="module-header listening">
+                        <i class="fas fa-headphones"></i> Dinləmə
+                    </div>
+                    <div class="module-body">
+                        <p class="module-info">4 bölmə, 40 sual, 30 dəqiqə. Dinləmə bacarığınızı yoxlayan audio səslər və müxtəlif sual növləri.</p>
+                        <div class="module-footer">
+                            <button class="btn start-exam" data-exam="listening">İmtahana Başla</button>
+                            <div class="module-stats">
+                                <div class="stat"><i class="fas fa-clock"></i> Vaxt: 30 dəq</div>
+                                <div class="stat"><i class="fas fa-star"></i> Bal: 7.5</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="module-card" data-module="reading">
+                    <div class="module-header reading">
+                        <i class="fas fa-book"></i> Oxuma
+                    </div>
+                    <div class="module-body">
+                        <p class="module-info">3 bölmə, 40 sual, 60 dəqiqə. Mətnləri başa düşmək və mətnlə bağlı suallara cavab vermək bacarığı.</p>
+                        <div class="module-footer">
+                            <button class="btn start-exam" data-exam="reading">İmtahana Başla</button>
+                            <div class="module-stats">
+                                <div class="stat"><i class="fas fa-clock"></i> Vaxt: 60 dəq</div>
+                                <div class="stat"><i class="fas fa-star"></i> Bal: 8.0</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="module-card" data-module="writing">
+                    <div class="module-header writing">
+                        <i class="fas fa-pencil-alt"></i> Yazma
+                    </div>
+                    <div class="module-body">
+                        <p class="module-info">2 tapşırıq, 60 dəqiqə. Müxtəlif mövzularda yazılı ifadə və qrafiklərin təhlili.</p>
+                        <div class="module-footer">
+                            <button class="btn start-exam" data-exam="writing">İmtahana Başla</button>
+                            <div class="module-stats">
+                                <div class="stat"><i class="fas fa-clock"></i> Vaxt: 60 dəq</div>
+                                <div class="stat"><i class="fas fa-star"></i> Bal: 7.0</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Warning Page -->
+        <div class="page" id="warning-page">
+            <div class="warning-container">
+                <div class="warning-header">
+                    <div class="warning-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h2 class="warning-title">İmtahan Qaydaları</h2>
+                    <p class="warning-subtitle">Zəhmət olmasa imtahana başlamazdan əvvəl bu qaydaları diqqətlə oxuyun</p>
+                </div>
+                
+                <div class="warning-content">
+                    <ul class="warning-rules">
+                        <li>
+                            <i class="fas fa-ban"></i>
+                            <strong>Nişan dəyişdirməyə icazə verilmir:</strong> İmtahan zamanı başqa nişanlara keçmək qadağandır. 3 dəfə qayda pozuntusu halında imtahan avtomatik bağlanacaq.
+                        </li>
+                        <li>
+                            <i class="fas fa-ban"></i>
+                            <strong>Kopyalama/yapışdırma qadağandır:</strong> İmtahan zamanı məzmunun kopyalanması və ya xarici məzmunun yapışdırılması qadağandır.
+                        </li>
+                        <li>
+                            <i class="fas fa-ban"></i>
+                            <strong>Ekran görüntüsü ala bilməzsiniz:</strong> Ekran görüntüsü almaq və ya imtahan ekranını qeyd etmək qadağandır.
+                        </li>
+                        <li>
+                            <i class="fas fa-ban"></i>
+                            <strong>Xarici kömək qadağandır:</strong> İmtahanı müstəqil şəkildə tamamlamalısınız, başqalarından kömək ala bilməzsiniz.
+                        </li>
+                        <li>
+                            <i class="fas fa-ban"></i>
+                            <strong>Kamera aktiv olmalıdır:</strong> Təhlükəsizlik məqsədi ilə imtahan boyu kameranız aktiv olacaq.
+                        </li>
+                        <li>
+                            <i class="fas fa-ban"></i>
+                            <strong>Bir oturumda tamamlanmalıdır:</strong> İmtahanı bir oturumda tamamlamalısınız - dayandırıb daha sonra qayıda bilməzsiniz.
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="warning-actions">
+                    <button class="btn btn-warning" id="start-exam-btn">
+                        <i class="fas fa-play-circle"></i> Başa Düşdüm - İmtahana Başla
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Exam Page - Reading -->
+        <div class="page" id="exam-page">
+            <div class="exam-container">
+                <div class="exam-header">
+                    <div class="exam-title">
+                        <i class="fas fa-book"></i>
+                        <span>Oxuma Testi</span>
+                    </div>
+                    <div class="timer">
+                        <i class="fas fa-clock"></i>
+                        <span id="reading-timer">59:45</span>
+                    </div>
+                </div>
+                
+                <div class="security-alert">
+                    <i class="fas fa-shield-alt"></i>
+                    <div>
+                        <strong>Təhlükəsizlik rejimi aktivdir:</strong> Nişan dəyişdirmə, kopyalama/yapışdırma və ekran görüntüsü qadağandır. Kamera qeydiyyatı aktivdir.
+                    </div>
+                </div>
+                
+                <div class="question-nav" id="question-nav">
+                    <div class="section-dot active">1</div>
+                    <div class="section-dot">2</div>
+                    <div class="section-dot">3</div>
+                    <!-- Question dots will be dynamically inserted here -->
+                </div>
+                
+                <div class="reading-container">
+                    <div class="passage-panel">
+                        <h2 class="passage-title">Çoxkulturlu Cəmiyyətlərdə İnteqrasiya</h2>
+                        <div class="passage-content">
+                            <p>Çoxkulturlu cəmiyyətlər müasir dünyanın ayrılmaz hissəsidir. İmmiqrasiya prosesləri və qloballaşma nəticəsində bir çox ölkələrdə müxtəlif mədəniyyətlərin nümayəndələri bir arada yaşayır. Bu vəziyyət həm imkanlar, həm də çətinliklər yaradır.</p>
+                            
+                            <p>Mədəni müxtəliflik yeni fikirlərin, innovasiyaların və iqtisadi artımın mənbəyi ola bilər. Müxtəlif mədəniyyətlərdən olan insanların bir arada işləməsi problemlərin həllində yeni yanaşmaların yaranmasına səbəb olur. Eyni zamanda, müxtəlif mədəniyyətlərin təmsilçiləri arasında təmas və qarşılıqlı fikir mübadiləsi sosial və iqtisadi inkişafı stimullaşdırır.</p>
+                            
+                            <p>Lakin çoxkulturlu cəmiyyətlərdə inteqrasiya prosesi də müəyyən çətinliklərlə üzləşir. Mədəni fərqlər bəzən anlaşılmazlıq, qarşıdurma və hətta konfliktlərə səbəb ola bilər. Dil bariyerləri, dini fərqlər və ənənələrdəki uyğunsuzluqlar sosial uyğunlaşmanın qarşısını ala bilər.</p>
+                            
+                            <p>Uğurlu inteqrasiya üçün həm dövlət səviyyəsində, həm də fərdi səviyyədə səylər tələb olunur. Dövlətlər tərəfindən həyata keçirilən dil kursları, mədəniyyətlərarası dialoq təşəbbüsləri və sosial proqramlar imiqrantların yeni cəmiyyətə uyğunlaşmasına kömək edir. Eyni zamanda, yerli əhalinin də açıq fikirliliyi və tolerantlığı uğurlu inteqrasiyanın açar amillərindəndir.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="questions-panel">
+                        <div class="question-group">
+                            <h3 class="group-title">Sual 1-5</h3>
+                            <p>Aşağıdakı ifadələr mətndəki məlumatlara uyğundur? Seçin:</p>
+                            <div class="options" style="grid-template-columns: 1fr 1fr; margin-bottom: 20px;">
+                                <div class="option">DOĞRU - ifadə mətnlə uyğundursa</div>
+                                <div class="option">YANLIŞ - ifadə mətnə ziddirsə</div>
+                                <div class="option">MƏTNDƏ YOXDUR - bu mövzuda məlumat yoxdursa</div>
+                            </div>
+                            
+                            <div class="question">
+                                <p class="question-text">1. Çoxkulturlu cəmiyyətlər yalnız inkişaf etmiş ölkələr üçün xarakterikdir.</p>
+                                <div class="options">
+                                    <div class="option" data-answer="TRUE">DOĞRU</div>
+                                    <div class="option" data-answer="FALSE">YANLIŞ</div>
+                                    <div class="option" data-answer="NOT_GIVEN">MƏTNDƏ YOXDUR</div>
+                                </div>
+                            </div>
+                            
+                            <div class="question">
+                                <p class="question-text">2. Mədəni müxtəliflik iqtisadi artımı stimullaşdıra bilər.</p>
+                                <div class="options">
+                                    <div class="option" data-answer="TRUE">DOĞRU</div>
+                                    <div class="option" data-answer="FALSE">YANLIŞ</div>
+                                    <div class="option" data-answer="NOT_GIVEN">MƏTNDƏ YOXDUR</div>
+                                </div>
+                            </div>
+                            
+                            <div class="question">
+                                <p class="question-text">3. Mədəni fərqlər həmişə konfliktlərə səbəb olur.</p>
+                                <div class="options">
+                                    <div class="option" data-answer="TRUE">DOĞRU</div>
+                                    <div class="option" data-answer="FALSE">YANLIŞ</div>
+                                    <div class="option" data-answer="NOT_GIVEN">MƏTNDƏ YOXDUR</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="question-group">
+                            <h3 class="group-title">Sual 6-10</h3>
+                            <p>Aşağıdakı cümlələri mətndəki məlumatlara uyğun tamamlayın (1-3 söz).</p>
+                            
+                            <div class="question">
+                                <p class="question-text">4. Uğurlu inteqrasiya üçün ________ səviyyəsində səylər tələb olunur.</p>
+                                <div class="form-group">
+                                    <input type="text" class="form-control" placeholder="Cavabınız">
+                                </div>
+                            </div>
+                            
+                            <div class="question">
+                                <p class="question-text">5. Dil bariyerləri və dini fərqlər ________ qarşısını ala bilər.</p>
+                                <div class="form-group">
+                                    <input type="text" class="form-control" placeholder="Cavabınız">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="exam-footer">
+                    <button class="btn btn-outline" id="prev-btn">
+                        <i class="fas fa-arrow-left"></i> Əvvəlki
+                    </button>
+                    <div>
+                        <span>Sual <span id="current-question">1</span> / <span id="total-questions">5</span></span>
+                    </div>
+                    <button class="btn" id="next-btn">
+                        Növbəti <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <button class="btn btn-success" id="submit-exam">
+                        <i class="fas fa-check-circle"></i> Testi Tamamla
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 IELTS İmtahan Platforması. Bütün hüquqlar qorunur. Təhlükəsiz imtahan mühiti.</p>
+            <p>IELTS Cambridge Universiteti ESOL, British Council və IDP Education Australia-nın qeydə alınmış ticarət nişanıdır.</p>
+        </div>
+    </footer>
+
+    <!-- Profile Modal -->
+    <div class="profile-modal" id="profile-modal">
+        <div class="profile-content">
+            <div class="close-modal" id="close-modal">
+                <i class="fas fa-times"></i>
+            </div>
+            <div class="profile-header">
+                <div class="profile-avatar" id="profile-avatar">A</div>
+                <h2>Profil Məlumatları</h2>
+            </div>
+            <div class="profile-info">
+                <div class="info-item">
+                    <div class="info-label">Ad Soyad</div>
+                    <div class="info-value">Aydın Əliyev</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">İstifadəçi adı</div>
+                    <div class="info-value">aydin_aliyev</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Email</div>
+                    <div class="info-value">aydin@example.com</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Qeydiyyat tarixi</div>
+                    <div class="info-value">15.05.2025</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Son imtahan</div>
+                    <div class="info-value">Oxuma (8.0 bal)</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Növbəti imtahan</div>
+                    <div class="info-value">Yazma</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const pages = {
+            login: document.getElementById('login-page'),
+            dashboard: document.getElementById('dashboard-page'),
+            warning: document.getElementById('warning-page'),
+            exam: document.getElementById('exam-page')
+        };
+        
+        const profileModal = document.getElementById('profile-modal');
+        const closeModal = document.getElementById('close-modal');
+        const profileAvatar = document.getElementById('profile-avatar');
+        const userAvatar = document.getElementById('user-avatar');
+        const themeToggle = document.getElementById('theme-toggle');
+        const loginForm = document.getElementById('login-form');
+        const startCameraBtn = document.getElementById('start-camera');
+        const capturePhotoBtn = document.getElementById('capture-photo');
+        const cameraView = document.getElementById('camera-view');
+        const cameraFeed = document.getElementById('camera-feed');
+        const startExamButtons = document.querySelectorAll('.start-exam');
+        const startExamBtn = document.getElementById('start-exam-btn');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const submitExamBtn = document.getElementById('submit-exam');
+        const dateTime = document.getElementById('date-time');
+        const currentDate = document.getElementById('current-date');
+        const currentTime = document.getElementById('current-time');
+        const readingTimer = document.getElementById('reading-timer');
+        const questionNav = document.getElementById('question-nav');
+        const currentQuestionSpan = document.getElementById('current-question');
+        const totalQuestionsSpan = document.getElementById('total-questions');
+        const headerCameraFeed = document.getElementById('header-camera-feed');
+        
+        // Current state
+        let currentPage = 'login';
+        let currentExam = null;
+        let currentQuestion = 1;
+        let totalQuestions = 5;
+        let examTime = 60 * 60; // 60 minutes in seconds
+        let timerInterval = null;
+        let cameraStream = null;
+        let examCameraStream = null;
+        let answeredQuestions = new Set();
+        let violationCount = 0;
+
+        // Initialize the app
+        function init() {
+            // Event listeners
+            themeToggle.addEventListener('click', toggleTheme);
+            loginForm.addEventListener('submit', handleLogin);
+            startCameraBtn.addEventListener('click', startCamera);
+            capturePhotoBtn.addEventListener('click', capturePhoto);
+            startExamBtn.addEventListener('click', startExam);
+            userAvatar.addEventListener('click', openProfile);
+            closeModal.addEventListener('click', closeProfile);
+            prevBtn.addEventListener('click', showPrevQuestion);
+            nextBtn.addEventListener('click', showNextQuestion);
+            submitExamBtn.addEventListener('click', finishExam);
+            
+            startExamButtons.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    currentExam = e.target.closest('.module-card').dataset.module;
+                    showPage('warning');
+                });
+            });
+            
+            // Security event listeners
+            document.addEventListener('visibilitychange', handleVisibilityChange);
+            document.addEventListener('contextmenu', disableContextMenu);
+            document.addEventListener('copy', disableCopyPaste);
+            document.addEventListener('cut', disableCopyPaste);
+            document.addEventListener('paste', disableCopyPaste);
+            
+            // Initialize date and time
+            updateDateTime();
+            setInterval(updateDateTime, 1000);
+            
+            // Initialize question navigation
+            initQuestionNavigation();
+        }
+        
+        // Update date and time
+        function updateDateTime() {
+            const now = new Date();
+            const dateOptions = { day: '2-digit', month: '2-digit', year: 'numeric' };
+            const timeOptions = { hour: '2-digit', minute: '2-digit', second: '2-digit' };
+            
+            currentDate.textContent = now.toLocaleDateString('az-AZ', dateOptions);
+            currentTime.textContent = now.toLocaleTimeString('az-AZ', timeOptions);
+        }
+        
+        // Initialize question navigation dots
+        function initQuestionNavigation() {
+            // Add section dots
+            const section1Dot = document.querySelector('.section-dot:nth-child(1)');
+            const section2Dot = document.querySelector('.section-dot:nth-child(2)');
+            const section3Dot = document.querySelector('.section-dot:nth-child(3)');
+            
+            section1Dot.addEventListener('click', () => navigateToSection(1));
+            section2Dot.addEventListener('click', () => navigateToSection(2));
+            section3Dot.addEventListener('click', () => navigateToSection(3));
+            
+            // Add question dots
+            for (let i = 1; i <= totalQuestions; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'question-dot';
+                dot.textContent = i;
+                dot.dataset.question = i;
+                
+                dot.addEventListener('click', function() {
+                    navigateToQuestion(parseInt(this.dataset.question));
+                });
+                
+                questionNav.appendChild(dot);
+            }
+            updateQuestionNavigation();
+        }
+        
+        // Navigate to section
+        function navigateToSection(sectionNum) {
+            document.querySelectorAll('.section-dot').forEach(dot => {
+                dot.classList.remove('active');
+            });
+            document.querySelector(`.section-dot:nth-child(${sectionNum})`).classList.add('active');
+            // In a real implementation, you would show the section content
+        }
+        
+        // Update question navigation
+        function updateQuestionNavigation() {
+            const dots = document.querySelectorAll('.question-dot');
+            dots.forEach(dot => {
+                const questionNum = parseInt(dot.dataset.question);
+                dot.classList.remove('current', 'answered');
+                
+                if (questionNum === currentQuestion) {
+                    dot.classList.add('current');
+                }
+                
+                if (answeredQuestions.has(questionNum)) {
+                    dot.classList.add('answered');
+                }
+            });
+            
+            currentQuestionSpan.textContent = currentQuestion;
+            totalQuestionsSpan.textContent = totalQuestions;
+        }
+        
+        // Navigate to specific question
+        function navigateToQuestion(questionNum) {
+            currentQuestion = questionNum;
+            updateQuestionNavigation();
+            // In a real implementation, you would scroll to the question
+        }
+        
+        // Start camera for login
+        async function startCamera() {
+            try {
+                cameraStream = await navigator.mediaDevices.getUserMedia({ 
+                    video: { facingMode: "user" }, 
+                    audio: false 
+                });
+                cameraFeed.srcObject = cameraStream;
+                cameraFeed.style.display = 'block';
+                cameraView.querySelector('.camera-icon').style.display = 'none';
+                capturePhotoBtn.disabled = false;
+            } catch (err) {
+                console.error("Camera error: ", err);
+                alert("Kameraya giriş icazəsi verilməyib. Zəhmət olmasa kameranızı yoxlayın.");
+            }
+        }
+        
+        // Capture photo for login
+        function capturePhoto() {
+            if (!cameraStream) return;
+            
+            const canvas = document.createElement('canvas');
+            canvas.width = cameraFeed.videoWidth;
+            canvas.height = cameraFeed.videoHeight;
+            const context = canvas.getContext('2d');
+            context.drawImage(cameraFeed, 0, 0, canvas.width, canvas.height);
+            
+            // Show preview
+            cameraView.style.backgroundImage = `url(${canvas.toDataURL('image/png')})`;
+            cameraView.style.backgroundSize = 'cover';
+            cameraView.style.backgroundPosition = 'center';
+            
+            // Stop camera
+            cameraStream.getTracks().forEach(track => track.stop());
+            cameraStream = null;
+            cameraFeed.style.display = 'none';
+            capturePhotoBtn.disabled = true;
+        }
+        
+        // Start exam camera
+        async function startExamCamera() {
+            try {
+                examCameraStream = await navigator.mediaDevices.getUserMedia({ 
+                    video: true,
+                    audio: false
+                });
+                headerCameraFeed.srcObject = examCameraStream;
+            } catch (err) {
+                console.error("Exam camera error: ", err);
+                alert("İmtahan kamerası başlatılmadı. Zəhmət olmasa kameranızı yoxlayın.");
+            }
+        }
+        
+        // Handle login form submission
+        function handleLogin(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            // Save user data
+            userAvatar.textContent = username.charAt(0).toUpperCase();
+            profileAvatar.textContent = username.charAt(0).toUpperCase();
+            
+            showPage('dashboard');
+        }
+        
+        // Start exam after warning
+        function startExam() {
+            startExamCamera();
+            startTimer();
+            showPage('exam');
+        }
+        
+        // Start exam timer
+        function startTimer() {
+            clearInterval(timerInterval);
+            
+            timerInterval = setInterval(() => {
+                examTime--;
+                
+                const minutes = Math.floor(examTime / 60);
+                const seconds = examTime % 60;
+                
+                readingTimer.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (examTime <= 0) {
+                    clearInterval(timerInterval);
+                    finishExam();
+                }
+            }, 1000);
+        }
+        
+        // Toggle dark/light mode
+        function toggleTheme() {
+            document.body.classList.toggle('light-theme');
+            const isLight = document.body.classList.contains('light-theme');
+            themeToggle.innerHTML = isLight ? 
+                '<i class="fas fa-sun"></i>' : 
+                '<i class="fas fa-moon"></i>';
+        }
+        
+        // Open profile modal
+        function openProfile() {
+            profileModal.style.display = 'flex';
+        }
+        
+        // Close profile modal
+        function closeProfile() {
+            profileModal.style.display = 'none';
+        }
+        
+        // Show previous question
+        function showPrevQuestion() {
+            if (currentQuestion > 1) {
+                currentQuestion--;
+                updateQuestionNavigation();
+            }
+        }
+        
+        // Show next question
+        function showNextQuestion() {
+            if (currentQuestion < totalQuestions) {
+                currentQuestion++;
+                updateQuestionNavigation();
+            }
+        }
+        
+        // Finish exam and show results
+        function finishExam() {
+            clearInterval(timerInterval);
+            showPage('dashboard');
+            
+            // Stop exam camera
+            if (examCameraStream) {
+                examCameraStream.getTracks().forEach(track => track.stop());
+                examCameraStream = null;
+            }
+        }
+        
+        // Disable right-click context menu
+        function disableContextMenu(e) {
+            if (currentPage === 'exam') {
+                e.preventDefault();
+            }
+        }
+        
+        // Disable copy-paste
+        function disableCopyPaste(e) {
+            if (currentPage === 'exam') {
+                e.preventDefault();
+            }
+        }
+        
+        // Handle visibility change (tab switching)
+        function handleVisibilityChange() {
+            if (document.hidden && currentPage === 'exam') {
+                violationCount++;
+                alert(`XƏBƏRDARLIQ: Nişan dəyişdirmək qadağandır! (Qalan xəbərdarlıq: ${3 - violationCount})`);
+                
+                if (violationCount >= 3) {
+                    finishExam();
+                    alert("İmtahan ləğv edildi: 3 dəfə qayda pozuntusu aşkarlandı");
+                }
+            }
+        }
+        
+        // Show a specific page
+        function showPage(pageName) {
+            // Hide all pages
+            Object.values(pages).forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show requested page
+            pages[pageName].classList.add('active');
+            currentPage = pageName;
+            
+            // Add answered class to options when clicked
+            if (pageName === 'exam') {
+                setTimeout(() => {
+                    document.querySelectorAll('.option').forEach(option => {
+                        option.addEventListener('click', function() {
+                            // Remove selected class from siblings
+                            this.parentElement.querySelectorAll('.option').forEach(opt => {
+                                opt.classList.remove('selected');
+                            });
+                            
+                            // Add selected class to clicked option
+                            this.classList.add('selected');
+                            
+                            // Mark question as answered
+                            const questionNum = this.closest('.question-group') ? 
+                                Array.from(this.closest('.question-group').querySelectorAll('.question'))
+                                    .indexOf(this.closest('.question')) + 1 : 1;
+                            
+                            answeredQuestions.add(questionNum);
+                            updateQuestionNavigation();
+                        });
+                    });
+                }, 100);
+            }
+        }
+        
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

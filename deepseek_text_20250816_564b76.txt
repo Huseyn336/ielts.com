@@ -1,0 +1,19 @@
+src/
+├── controllers/
+│   ├── authController.js (registration/face verification)
+│   ├── examController.js (start/end exam)
+│   ├── proctoringController.js (log events/AI alerts)
+│   └── aiController.js (scoring for writing/speaking)
+├── services/
+│   ├── faceRecognition.js (AWS Rekognition integration)
+│   ├── speechScoring.js (Google Speech-to-Text + NLP)
+│   └── plagiarismCheck.js (answer similarity analysis)
+├── routes/
+│   ├── secureExamRoutes.js (JWT + IP validation)
+│   └── proctoringWebhooks.js (AI alert ingestion)
+├── middleware/
+│   ├── antiCheat.js (session locking)
+│   └── encryption.js (AES-256 for exam content)
+└── realtime/
+    ├── websocket.js (proctor alerts)
+    └── webrtc.js (video streaming)

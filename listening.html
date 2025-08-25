@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS Listening İmtahanı</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-light: #3b82f6;
+            --secondary: #10b981;
+            --dark: #0f172a;
+            --darker: #020617;
+            --light: #f8fafc;
+            --card-bg: #1e293b;
+            --border: #334155;
+            --text: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --correct: #22c55e;
+            --incorrect: #ef4444;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--darker), var(--dark));
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body.light-theme {
+            --dark: #f1f5f9;
+            --darker: #e2e8f0;
+            --card-bg: #ffffff;
+            --border: #cbd5e1;
+            --text: #1e293b;
+            --text-secondary: #475569;
+            background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 12px 0;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.4);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .light-theme header {
+            background: rgba(255, 255, 255, 0.95);
+            border-bottom: 1px solid #cbd5e1;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 25px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .logo i {
+            font-size: 28px;
+            color: var(--primary);
+        }
+
+        .light-theme .logo {
+            color: var(--dark);
+        }
+
+        .exam-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .timer {
+            background: rgba(239, 68, 68, 0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .timer i {
+            color: var(--danger);
+        }
+
+        .camera-feed-header {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 10px rgba(37, 99, 235, 0.5);
+        }
+
+        .camera-feed-header video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .theme-toggle {
+            background: rgba(37, 99, 235, 0.15);
+            border: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--primary);
+            font-size: 20px;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(37, 99, 235, 0.25);
+        }
+
+        /* Main Content */
+        .main-content {
+            min-height: calc(100vh - 180px);
+            padding: 30px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Exam Layout */
+        .exam-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        /* Audio Player Section */
+        .audio-section {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(37, 99, 235, 0.2);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .light-theme .audio-section {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(203, 213, 225, 0.6);
+        }
+
+        .section-title {
+            font-size: 24px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--primary);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .audio-player {
+            background: rgba(30, 41, 59, 0.7);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .light-theme .audio-player {
+            background: rgba(241, 245, 249, 0.7);
+        }
+
+        .audio-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .play-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            border: none;
+        }
+
+        .play-btn:hover:not(:disabled) {
+            background: var(--primary-light);
+        }
+
+        .play-btn:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 8px;
+            background: rgba(148, 163, 184, 0.3);
+            border-radius: 4px;
+            margin-bottom: 10px;
+            cursor: default; /* Sürüşdürməni deaktiv et */
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 4px;
+            width: 0%;
+        }
+
+        .audio-time {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .volume-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .volume-icon {
+            color: var(--text-secondary);
+        }
+
+        .volume-slider {
+            flex: 1;
+            -webkit-appearance: none;
+            height: 5px;
+            background: rgba(148, 163, 184, 0.3);
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+        }
+
+        .instructions {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(30, 41, 59, 0.5);
+            border-radius: 8px;
+            line-height: 1.6;
+        }
+
+        .light-theme .instructions {
+            background: rgba(241, 245, 249, 0.5);
+        }
+
+        .audio-status {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .status-not-started {
+            background-color: rgba(245, 158, 11, 0.2);
+            color: var(--warning);
+        }
+
+        .status-playing {
+            background-color: rgba(34, 197, 94, 0.2);
+            color: var(--success);
+        }
+
+        .status-finished {
+            background-color: rgba(239, 68, 68, 0.2);
+            color: var(--danger);
+        }
+
+        /* Questions Section */
+        .questions-section {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(37, 99, 235, 0.2);
+            overflow-y: auto;
+        }
+
+        .light-theme .questions-section {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(203, 213, 225, 0.6);
+        }
+
+        .question {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .question:last-child {
+            border-bottom: none;
+        }
+
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border-radius: 8px;
+            background: rgba(30, 41, 59, 0.5);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .light-theme .option {
+            background: rgba(241, 245, 249, 0.5);
+        }
+
+        .option:hover {
+            background: rgba(37, 99, 235, 0.2);
+        }
+
+        .option input[type="radio"],
+        .option input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Form Completion */
+        .form-completion {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .form-field label {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .form-field input {
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: rgba(30, 41, 59, 0.5);
+            color: var(--text);
+        }
+
+        .light-theme .form-field input {
+            background: rgba(241, 245, 249, 0.7);
+            color: #1e293b;
+        }
+
+        /* Map Labeling */
+        .map-container {
+            position: relative;
+            width: 100%;
+            height: 250px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="250" viewBox="0 0 400 250"><rect width="400" height="250" fill="%231e293b" stroke="%23334155" stroke-width="2"/><path d="M50,50 L150,80 L200,200 L80,180 Z" fill="%23334155" stroke="%233b82f6" stroke-width="2"/><path d="M250,70 L350,50 L320,200 L230,180 Z" fill="%23334155" stroke="%233b82f6" stroke-width="2"/></svg>');
+            background-size: cover;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .map-point {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transform: translate(-50%, -50%);
+        }
+
+        .map-point.active {
+            background: var(--danger);
+        }
+
+        .map-label-input {
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .map-label-input select {
+            padding: 8px;
+            border-radius: 6px;
+            background: rgba(30, 41, 59, 0.5);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .light-theme .map-label-input select {
+            background: rgba(241, 245, 249, 0.7);
+            color: #1e293b;
+        }
+
+        /* Navigation */
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            background: linear-gradient(135deg, var(--primary), #1d4ed8);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(29, 78, 216, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .btn:disabled {
+            background: rgba(148, 163, 184, 0.5);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(15, 23, 42, 0.9);
+            color: var(--text-secondary);
+            padding: 25px;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            font-size: 16px;
+            margin-top: 40px;
+        }
+
+        .light-theme footer {
+            background: rgba(255, 255, 255, 0.9);
+            color: #475569;
+            border-top: 1px solid #cbd5e1;
+        }
+
+        /* Section Tabs */
+        .section-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .section-tab {
+            padding: 12px 20px;
+            background: rgba(30, 41, 59, 0.7);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .light-theme .section-tab {
+            background: rgba(241, 245, 249, 0.7);
+        }
+
+        .section-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            display: none;
+        }
+
+        .modal {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .light-theme .modal {
+            background: white;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .modal-text {
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+        }
+
+        /* Progress Indicator */
+        .progress-indicator {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            background: var(--card-bg);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+
+        .progress-dot {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+            background: rgba(148, 163, 184, 0.2);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .progress-dot.answered {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary-light);
+        }
+
+        .progress-dot.current {
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.5);
+        }
+
+        .progress-dot:hover {
+            transform: scale(1.1);
+        }
+
+        /* Countdown Styles */
+        .countdown {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--primary);
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+            
+            .exam-info {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .section-tabs {
+                flex-wrap: wrap;
+            }
+            
+            .navigation {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .form-completion {
+                grid-template-columns: 1fr;
+            }
+            
+            .progress-indicator {
+                gap: 5px;
+            }
+            
+            .progress-dot {
+                width: 30px;
+                height: 30px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-globe-americas"></i>
+                <span>IELTS İmtahan Platforması</span>
+            </div>
+            <div class="exam-info">
+                <div class="timer">
+                    <i class="fas fa-clock"></i>
+                    <span id="exam-timer">30:00</span>
+                </div>
+                <div class="camera-feed-header">
+                    <video id="header-camera" autoplay muted></video>
+                </div>
+                <button class="theme-toggle" id="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="section-tabs">
+            <div class="section-tab active" data-section="1">Bölmə 1</div>
+            <div class="section-tab" data-section="2">Bölmə 2</div>
+            <div class="section-tab" data-section="3">Bölmə 3</div>
+            <div class="section-tab" data-section="4">Bölmə 4</div>
+        </div>
+        
+        <div class="exam-container">
+            <!-- Audio Section (Yuxarıda) -->
+            <div class="audio-section">
+                <h3 class="section-title">
+                    <i class="fas fa-headphones"></i>
+                    Audio Player - Bölmə 1
+                </h3>
+                
+                <div class="audio-player">
+                    <div class="countdown" id="countdown">
+                        Audio 60 saniyə sonra avtomatik başlayacaq...
+                    </div>
+                    
+                    <div class="audio-controls">
+                      
+                    </div>
+                    
+                    <div class="progress-container" id="progress-container">
+                        <div class="progress-bar" id="progress-bar"></div>
+                    </div>
+                    
+                    <div class="audio-time">
+                        <span id="current-time">0:00</span>
+                        <span id="duration">0:00</span>
+                    </div>
+                    
+                    <div class="volume-control">
+                        <i class="fas fa-volume-up volume-icon"></i>
+                        <input type="range" class="volume-slider" id="volume-slider" min="0" max="1" step="0.01" value="1">
+                    </div>
+                    
+                    <div id="audio-status" class="audio-status status-not-started">
+                        <i class="fas fa-info-circle"></i> Audio hazırdır. 1 dəqiqə sonra avtomatik başlayacaq.
+                    </div>
+                </div>
+                
+                <div class="instructions">
+                    <h4>İnstruksiyalar:</h4>
+                    <p>Audio qeydini yalnız BİR DƏFƏ dinləyəcəksiniz. Sualları eşitdiyiniz məlumatlara əsasən cavablandırın. Cavablarınızı böyük hərflərlə yazın.</p>
+                    <p><strong>Bölmə 1:</strong> Turizm ofisində işçi ilə turist arasında olan söhbət.</p>
+                </div>
+            </div>
+            
+            <!-- Questions Section (Aşağıda) -->
+            <div class="questions-section">
+                <h3 class="section-title">
+                    <i class="fas fa-question-circle"></i>
+                    Suallar - Bölmə 1
+                </h3>
+                
+                <div class="questions-list">
+                    <!-- Form Completion -->
+                    <div class="question" data-question-id="1">
+                        <div class="question-text">1-7. Aşağıdakı formu dinlədiyiniz məlumatlara əsasən doldurun:</div>
+                        <div class="form-completion">
+                            <div class="form-field">
+                                <label for="q1">Ad:</label>
+                                <input type="text" id="q1" name="q1" placeholder="Cavab...">
+                            </div>
+                            <div class="form-field">
+                                <label for="q2">Soyad:</label>
+                                <input type="text" id="q2" name="q2" placeholder="Cavab...">
+                            </div>
+                            <div class="form-field">
+                                <label for="q3">Telefon nömrəsi:</label>
+                                <input type="text" id="q3" name="q3" placeholder="Cavab...">
+                            </div>
+                            <div class="form-field">
+                                <label for="q4">E-poçt:</label>
+                                <input type="text" id="q4" name="q4" placeholder="Cavab...">
+                            </div>
+                            <div class="form-field">
+                                <label for="q5">Ünvan:</label>
+                                <input type="text" id="q5" name="q5" placeholder="Cavab...">
+                            </div>
+                            <div class="form-field">
+                                <label for="q6">Səyahət tarixi:</label>
+                                <input type="text" id="q6" name="q6" placeholder="Cavab...">
+                            </div>
+                            <div class="form-field">
+                                <label for="q7">Tercih edilən tur növü:</label>
+                                <input type="text" id="q7" name="q7" placeholder="Cavab...">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Multiple Choice -->
+                    <div class="question" data-question-id="8">
+                        <div class="question-text">8. Turist əsasən hansı fəaliyyətlə maraqlanır?</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q8" value="a"> a) Tarixi yerlərin gəzintisi
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q8" value="b"> b) Dəniz və çimərlik fəaliyyətləri
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q8" value="c"> c) Dağ yürüşü və kempinq
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q8" value="d"> d) Mədəni festivallar
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Multiple Choice (Multiple Answers) -->
+                    <div class="question" data-question-id="9">
+                        <div class="question-text">9. Turistin istədiyi otel xüsusiyyətləri nələrdir? (İki variant seçin)</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="checkbox" name="q9" value="a"> a) Hovuz
+                            </label>
+                            <label class="option">
+                                <input type="checkbox" name="q9" value="b"> b) Pulsuz yemək
+                            </label>
+                            <label class="option">
+                                <input type="checkbox" name="q9" value="c"> c) Mərkəzi yerdə yerləşmə
+                            </label>
+                            <label class="option">
+                                <input type="checkbox" name="q9" value="d"> d) Pulsuz Wi-Fi
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Short Answer -->
+                    <div class="question" data-question-id="10">
+                        <div class="question-text">10. Turistin büdcəsi nə qədərdir?</div>
+                        <div class="form-field">
+                            <input type="text" name="q10" placeholder="Cavabınız...">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="navigation">
+                    <button class="btn btn-secondary" id="prev-btn">
+                        <i class="fas fa-arrow-left"></i> Əvvəlki
+                    </button>
+                    <button class="btn" id="next-btn">
+                        Növbəti <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <button class="btn" id="finish-btn" disabled>
+                        <i class="fas fa-flag-checkered"></i> İmtahanı Bitir
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Progress Indicator -->
+        <div class="progress-indicator">
+            <!-- 40 sual üçün 40 dairə -->
+            <!-- JavaScript ilə dinamik olaraq doldurulacaq -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 IELTS İmtahan Platforması. Bütün hüquqlar qorunur. Təhlükəsiz imtahan mühiti.</p>
+            <p>IELTS Cambridge Universiteti ESOL, British Council və IDP Education Australia-nın qeydə alınmış ticarət nişanıdır.</p>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="confirmation-modal">
+        <div class="modal">
+            <h3 class="modal-title">İmtahanı Bitirmək</h3>
+            <p class="modal-text">İmtahanı bitirmək istədiyinizə əminsiniz? Bu əməliyyat geri alına bilməz. Cavablarınız yoxlanılacaq və nəticə hesablanacaq.</p>
+            <div class="modal-buttons">
+                <button class="btn btn-secondary" id="modal-cancel">Ləğv Et</button>
+                <button class="btn" id="modal-confirm">Təsdiq Et</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM elementləri
+        const examTimer = document.getElementById('exam-timer');
+        const headerCamera = document.getElementById('header-camera');
+        const themeToggle = document.getElementById('theme-toggle');
+        const sectionTabs = document.querySelectorAll('.section-tab');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const finishBtn = document.getElementById('finish-btn');
+        const confirmationModal = document.getElementById('confirmation-modal');
+        const modalCancel = document.getElementById('modal-cancel');
+        const modalConfirm = document.getElementById('modal-confirm');
+        const progressIndicator = document.querySelector('.progress-indicator');
+        const countdownEl = document.getElementById('countdown');
+        
+        // Audio player elementləri
+        const playBtn = document.getElementById('play-btn');
+        const progressBar = document.getElementById('progress-bar');
+        const progressContainer = document.getElementById('progress-container');
+        const currentTimeEl = document.getElementById('current-time');
+        const durationEl = document.getElementById('duration');
+        const volumeSlider = document.getElementById('volume-slider');
+        const audioStatus = document.getElementById('audio-status');
+
+        // İmtahan parametrləri
+        let examTime = 30 * 60; // 30 dəqiqə
+        let currentSection = 1;
+        let cameraStream = null;
+        let answeredQuestions = new Set();
+        let totalQuestions = 40; // Ümumi sual sayı
+        
+        // Audio parametrləri
+        let audio = new Audio();
+        let isPlaying = false;
+        let audioFinished = false;
+        let countdownTimer = 60; // 60 saniyə avtomatik başlama üçün
+        let countdownInterval = null;
+
+        // Tətbiqi başlat
+        function init() {
+            // Kamera aktivləşdir
+            startCamera();
+            
+            // Vaxt sayğacını başlat
+            startTimer();
+            
+            // Təhlükəsizlik tədbirləri
+            enableSecurity();
+            
+            // Proqress indikatorunu yarat
+            createProgressIndicator();
+            
+            // Audio playeri qur
+            setupAudioPlayer();
+            
+            // Avtomatik başlama sayğacını başlat
+            startAutoPlayCountdown();
+            
+            // Hadisə dinləyiciləri
+            themeToggle.addEventListener('click', toggleTheme);
+            
+            sectionTabs.forEach(tab => {
+                tab.addEventListener('click', () => switchSection(tab.dataset.section));
+            });
+            
+            prevBtn.addEventListener('click', goToPrevSection);
+            nextBtn.addEventListener('click', goToNextSection);
+            finishBtn.addEventListener('click', showConfirmationModal);
+            modalCancel.addEventListener('click', hideConfirmationModal);
+            modalConfirm.addEventListener('click', submitExam);
+            
+            // Cavab dəyişikliklərini izlə
+            trackAnswerChanges();
+            
+            // İlk bölməni yüklə
+            switchSection(1);
+        }
+        
+        // Avtomatik başlama sayğacını başlat
+        function startAutoPlayCountdown() {
+            countdownInterval = setInterval(() => {
+                countdownTimer--;
+                countdownEl.textContent = `Audio ${countdownTimer} saniyə sonra avtomatik başlayacaq...`;
+                
+                if (countdownTimer <= 0) {
+                    clearInterval(countdownInterval);
+                    countdownEl.style.display = 'none';
+                    playAudioAutomatically();
+                }
+            }, 1000);
+        }
+        
+        // Audio-nu avtomatik başlat
+        function playAudioAutomatically() {
+            if (audioFinished) return;
+            
+            audio.play().then(() => {
+                isPlaying = true;
+                playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                playBtn.disabled = false;
+                audioStatus.className = 'audio-status status-playing';
+                audioStatus.innerHTML = '<i class="fas fa-play-circle"></i> Audio oynadılır...';
+            }).catch(error => {
+                console.error("Audio avtomatik başladılmadı:", error);
+                audioStatus.innerHTML = '<i class="fas fa-exclamation-circle"></i> Audio avtomatik başladılmadı. Manuel olaraq başlatın.';
+                playBtn.disabled = false;
+            });
+        }
+        
+        // Audio playeri qur
+        function setupAudioPlayer() {
+            // Nümunə audio faylı (praktikada real audio faylı istifadə olunardı)
+            audio.src = "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3";
+            audio.volume = 1;
+            
+            // Proqress bar kliklənməsinə icazə vermə
+            progressContainer.style.cursor = 'default';
+            
+            // Audio hadisələri
+            audio.addEventListener('loadedmetadata', () => {
+                durationEl.textContent = formatTime(audio.duration);
+            });
+            
+            audio.addEventListener('timeupdate', () => {
+                const currentTime = audio.currentTime;
+                const duration = audio.duration;
+                const progressPercent = (currentTime / duration) * 100;
+                
+                progressBar.style.width = `${progressPercent}%`;
+                currentTimeEl.textContent = formatTime(currentTime);
+                
+                // Audio bitdikdə
+                if (currentTime >= duration && duration > 0) {
+                    audioFinished = true;
+                    isPlaying = false;
+                    playBtn.innerHTML = '<i class="fas fa-play"></i>';
+                    playBtn.disabled = true;
+                    
+                    // Statusu yenilə
+                    audioStatus.className = 'audio-status status-finished';
+                    audioStatus.innerHTML = '<i class="fas fa-check-circle"></i> Audio bitdi. Yalnız bir dəfə dinləmə imkanınız var.';
+                }
+            });
+            
+            audio.addEventListener('ended', () => {
+                isPlaying = false;
+                playBtn.innerHTML = '<i class="fas fa-play"></i>';
+                playBtn.disabled = true;
+                audioFinished = true;
+                
+                // Statusu yenilə
+                audioStatus.className = 'audio-status status-finished';
+                audioStatus.innerHTML = '<i class="fas fa-check-circle"></i> Audio bitdi. Yalnız bir dəfə dinləmə imkanınız var.';
+            });
+            
+          
+            // Səs sviçeri
+            volumeSlider.addEventListener('input', () => {
+                audio.volume = volumeSlider.value;
+            });
+        }
+        
+        // Zamanı formatla
+        function formatTime(seconds) {
+            const minutes = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${minutes}:${secs < 10 ? '0' : ''}${secs}`;
+        }
+        
+        // Proqress indikatorunu yarat
+        function createProgressIndicator() {
+            for (let i = 1; i <= totalQuestions; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'progress-dot';
+                dot.textContent = i;
+                dot.dataset.questionId = i;
+                
+                dot.addEventListener('click', () => {
+                    scrollToQuestion(i);
+                });
+                
+                progressIndicator.appendChild(dot);
+            }
+        }
+        
+        // Müəyyən suala səhifəni sürüşdür
+        function scrollToQuestion(questionId) {
+            const questionElement = document.querySelector(`[data-question-id="${questionId}"]`);
+            if (questionElement) {
+                questionElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                
+                // Cari sualı vurğula
+                document.querySelectorAll('.progress-dot').forEach(dot => {
+                    dot.classList.remove('current');
+                });
+                document.querySelector(`.progress-dot[data-question-id="${questionId}"]`).classList.add('current');
+            }
+        }
+        
+        // Cavab dəyişikliklərini izlə
+        function trackAnswerChanges() {
+            // Radio düymələri
+            document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    const questionId = e.target.closest('.question').dataset.questionId;
+                    answeredQuestions.add(parseInt(questionId));
+                    updateProgressIndicator();
+                });
+            });
+            
+            // Checkboxlar
+            document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                checkbox.addEventListener('change', (e) => {
+                    const questionId = e.target.closest('.question').dataset.questionId;
+                    const anyChecked = Array.from(e.target.closest('.question').querySelectorAll('input[type="checkbox"]')).some(cb => cb.checked);
+                    
+                    if (anyChecked) {
+                        answeredQuestions.add(parseInt(questionId));
+                    } else {
+                        answeredQuestions.delete(parseInt(questionId));
+                    }
+                    
+                    updateProgressIndicator();
+                });
+            });
+            
+            // Mətn inputları
+            document.querySelectorAll('input[type="text"]').forEach(input => {
+                input.addEventListener('input', (e) => {
+                    const questionId = e.target.closest('.question').dataset.questionId;
+                    
+                    if (e.target.value.trim() !== '') {
+                        answeredQuestions.add(parseInt(questionId));
+                    } else {
+                        answeredQuestions.delete(parseInt(questionId));
+                    }
+                    
+                    updateProgressIndicator();
+                });
+            });
+        }
+        
+        // Proqress indikatorunu yenilə
+        function updateProgressIndicator() {
+            document.querySelectorAll('.progress-dot').forEach(dot => {
+                const questionId = parseInt(dot.dataset.questionId);
+                
+                if (answeredQuestions.has(questionId)) {
+                    dot.classList.add('answered');
+                } else {
+                    dot.classList.remove('answered');
+                }
+            });
+            
+            // Əgər bütün suallar cavablanıbsa, "Bitir" düyməsini aktiv et
+            if (answeredQuestions.size >= totalQuestions) {
+                finishBtn.disabled = false;
+            }
+        }
+        
+        // Kamera aktivləşdir
+        async function startCamera() {
+            try {
+                cameraStream = await navigator.mediaDevices.getUserMedia({ 
+                    video: { 
+                        facingMode: 'user',
+                        width: { ideal: 320 },
+                        height: { ideal: 240 }
+                    }, 
+                    audio: false 
+                });
+                
+                headerCamera.srcObject = cameraStream;
+            } catch (err) {
+                console.error('Kamera xətası:', err);
+            }
+        }
+        
+        // Vaxt sayğacı
+        function startTimer() {
+            const timerInterval = setInterval(() => {
+                examTime--;
+                
+                if (examTime <= 0) {
+                    clearInterval(timerInterval);
+                    submitExam();
+                    return;
+                }
+                
+                const minutes = Math.floor(examTime / 60);
+                const seconds = examTime % 60;
+                
+                examTimer.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                // 1 dəqiqə qaldıqda "İmtahanı Bitir" düyməsini aktiv et
+                if (examTime === 60) {
+                    finishBtn.disabled = false;
+                }
+                
+                // 5 dəqiqə qaldıqda timer qırmızı rəngə çevrilir
+                if (examTime <= 300) {
+                    examTimer.style.color = '#ef4444';
+                }
+            }, 1000);
+        }
+        
+        // Tema dəyişdir
+        function toggleTheme() {
+            document.body.classList.toggle('light-theme');
+            const isLight = document.body.classList.contains('light-theme');
+            themeToggle.innerHTML = isLight ? 
+                '<i class="fas fa-moon"></i>' : 
+                '<i class="fas fa-sun"></i>';
+        }
+        
+        // Bölmə dəyişdir
+        function switchSection(sectionNumber) {
+            currentSection = parseInt(sectionNumber);
+            
+            // Aktiv tabı yenilə
+            sectionTabs.forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.dataset.section === sectionNumber) {
+                    tab.classList.add('active');
+                }
+            });
+            
+            // Navigation düymələrini yenilə
+            prevBtn.style.visibility = currentSection === 1 ? 'hidden' : 'visible';
+            nextBtn.style.visibility = currentSection === 4 ? 'hidden' : 'visible';
+            
+            // Audio və sualları yenilə
+            updateSectionContent(currentSection);
+        }
+        
+        // Bölmə məzmununu yenilə
+        function updateSectionContent(section) {
+            const audioTitle = document.querySelector('.audio-section .section-title');
+            const instructions = document.querySelector('.instructions');
+            const questionsTitle = document.querySelector('.questions-section .section-title');
+            
+            audioTitle.innerHTML = `<i class="fas fa-headphones"></i> Audio Player - Bölmə ${section}`;
+            questionsTitle.innerHTML = `<i class="fas fa-question-circle"></i> Suallar - Bölmə ${section}`;
+            
+            // Təlimatları yenilə
+            let sectionDescription = '';
+            switch(section) {
+                case 1:
+                    sectionDescription = '<p><strong>Bölmə 1:</strong> Turizm ofisində işçi ilə turist arasında olan söhbət.</p>';
+                    break;
+                case 2:
+                    sectionDescription = '<p><strong>Bölmə 2:</strong> Turistlər üçün şəhər haqqında məlumatlandırma.</p>';
+                    break;
+                case 3:
+                    sectionDescription = '<p><strong>Bölmə 3:</strong> Tələbələrin universitetdəki bir layihə haqqında müzakirəsi.</p>';
+                    break;
+                case 4:
+                    sectionDescription = '<p><strong>Bölmə 4:</strong> Universitet professorunun dəniz biologiyası haqqında mühazirəsi.</p>';
+                    break;
+            }
+            
+            instructions.innerHTML = `
+                <h4>İnstruksiyalar:</h4>
+                <p>Audio qeydini yalnız BİR DƏFƏ dinləyəcəksiniz. Sualları eşitdiyiniz məlumatlara əsasən cavablandırın. Cavablarınızı böyük hərflərlə yazın.</p>
+                ${sectionDescription}
+            `;
+        }
+        
+        // Əvvəlki bölməyə keç
+        function goToPrevSection() {
+            if (currentSection > 1) {
+                switchSection(currentSection - 1);
+            }
+        }
+        
+        // Növbəti bölməyə keç
+        function goToNextSection() {
+            if (currentSection < 4) {
+                switchSection(currentSection + 1);
+            }
+        }
+        
+        // Təsdiq modalını göstər
+        function showConfirmationModal() {
+            confirmationModal.style.display = 'flex';
+        }
+        
+        // Təsdiq modalını gizlət
+        function hideConfirmationModal() {
+            confirmationModal.style.display = 'none';
+        }
+        
+        // İmtahanı təqdim et
+        function submitExam() {
+            // Kamera axınını dayandır
+            if (cameraStream) {
+                cameraStream.getTracks().forEach(track => track.stop());
+            }
+            
+            // Audio dayandır
+            audio.pause();
+            
+            // Countdown dayandır
+            if (countdownInterval) {
+                clearInterval(countdownInterval);
+            }
+            
+            // Burada cavabları serverə göndərmə kodunuz olacaq
+            alert('Cavablarınız uğurla təqdim edildi! Nəticələr hesablanır...');
+            
+            // Əsas səhifəyə yönləndir
+            setTimeout(() => {
+                window.location.href = 'dashboard.html';
+            }, 2000);
+        }
+        
+        // Təhlükəsizlik tədbirləri
+        function enableSecurity() {
+            // Sağ klik və çoklu seçimə maneə
+            document.addEventListener('contextmenu', (e) => {
+                e.preventDefault();
+            });
+            
+            // Seçimə ve kopyalamağa maneə
+            document.addEventListener('selectstart', (e) => {
+                e.preventDefault();
+            });
+            
+            // Kopyalamağa maneə
+            document.addEventListener('copy', (e) => {
+                e.preventDefault();
+            });
+            
+            // Inspect elementə maneə
+            document.addEventListener('keydown', (e) => {
+                // F12, Ctrl+Shift+I, Ctrl+Shift+C, Ctrl+U
+                if (e.key === 'F12' || 
+                    (e.ctrlKey && e.shiftKey && e.key === 'I') || 
+                    (e.ctrlKey && e.shiftKey && e.key === 'C') || 
+                    (e.ctrlKey && e.key === 'U')) {
+                    e.preventDefault();
+                }
+            });
+        }
+        
+        // Tətbiqi başlat
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+    
+</body>
+</html>

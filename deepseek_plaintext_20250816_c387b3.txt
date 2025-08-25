@@ -1,0 +1,90 @@
+exam-platform/
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── auth/
+│   │   │   │   ├── Registration.js
+│   │   │   │   ├── FaceScan.js
+│   │   │   │   └── Login2FA.js
+│   │   │   ├── dashboard/
+│   │   │   │   ├── ExamSchedule.js
+│   │   │   │   ├── PracticeTest.js
+│   │   │   │   └── NotificationCenter.js
+│   │   │   ├── exams/
+│   │   │   │   ├── ListeningSection.js
+│   │   │   │   ├── ReadingSection.js
+│   │   │   │   ├── WritingEditor.js
+│   │   │   │   └── SpeakingRecorder.js
+│   │   │   ├── proctoring/
+│   │   │   │   ├── WebcamMonitor.js
+│   │   │   │   └── WarningOverlay.js
+│   │   │   ├── admin/
+│   │   │   │   ├── QuestionBank.js
+│   │   │   │   ├── LiveProctorView.js
+│   │   │   │   └── AnalyticsDashboard.js
+│   │   │   └── common/
+│   │   │       ├── CountdownTimer.js
+│   │   │       └── SecureRouter.js
+│   │   ├── pages/
+│   │   │   ├── Dashboard.js
+│   │   │   ├── Exam.js
+│   │   │   ├── Results.js
+│   │   │   └── AdminPanel.js
+│   │   ├── utils/
+│   │   │   ├── examUtils.js
+│   │   │   ├── lockdown.js
+│   │   │   └── api.js
+│   │   ├── contexts/
+│   │   │   └── AuthContext.js
+│   │   ├── styles/
+│   │   │   └── global.css
+│   │   └── App.js
+│   └── package.json
+│
+├── backend/
+│   ├── src/
+│   │   ├── controllers/
+│   │   │   ├── authController.js
+│   │   │   ├── examController.js
+│   │   │   ├── proctoringController.js
+│   │   │   └── aiController.js
+│   │   ├── models/
+│   │   │   ├── User.js
+│   │   │   ├── Exam.js
+│   │   │   ├── Question.js
+│   │   │   └── Attempt.js
+│   │   ├── routes/
+│   │   │   ├── authRoutes.js
+│   │   │   ├── examRoutes.js
+│   │   │   └── adminRoutes.js
+│   │   ├── services/
+│   │   │   ├── faceRecognition.js
+│   │   │   ├── speechAnalysis.js
+│   │   │   └── plagiarismDetection.js
+│   │   ├── middleware/
+│   │   │   ├── auth.js
+│   │   │   ├── encryption.js
+│   │   │   └── antiCheat.js
+│   │   ├── utils/
+│   │   │   ├── database.js
+│   │   │   ├── logging.js
+│   │   │   └── proctoringAlerts.js
+│   │   ├── ai/
+│   │   │   ├── eyeTracking.js
+│   │   │   └── writingScorer.js
+│   │   └── server.js
+│   └── package.json
+│
+├── ai-proctoring/
+│   ├── face_detection.py
+│   ├── audio_analysis.py
+│   └── requirements.txt
+│
+├── database/
+│   ├── init.sql
+│   └── migrations/
+│
+├── docker-compose.yml
+├── Dockerfile
+└── README.md
